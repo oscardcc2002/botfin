@@ -1,2 +1,2 @@
-fecha,accion,activo,precio,cartera
-2026-12-22 14:10 UTC,COMPRA,S&P 500,738.56,999.48
+fecha,accion,activo,precio,cartera,unidades,importe_bruto,coste,resultado_neto,motivo
+2026-12-22 14:10 UTC,COMPRA,S&P 500,738.56,999.48,,,,,
