@@ -14,6 +14,7 @@ from mercado import instantanea, UTC, MADRID, NOMBRES
 from motor import COLUMNAS, SERIE, comprobar, simular, punto, total
 from informe import avisos, eur, markdown, respuesta
 from panel import dibujar
+from instantaneas import ARCHIVO, exportar, leer_verificador
 
 CARTERA, HISTORIAL = Path("cartera.json"), Path("historial.csv")
 SERIES, COLA = Path("evolucion.csv"), Path("avisos.json")
@@ -91,6 +92,7 @@ def ciclo(ahora=None, obtener=instantanea):
         cola["pendientes"].append(respuesta("resumen", e, historial))
         cola["ultimo_resumen"] = e["fecha"]
     guardar({CARTERA: a_json(e), HISTORIAL: a_csv(historial, COLUMNAS),
+             ARCHIVO: a_json(exportar(e, historial, leer_verificador())),
              SERIES: a_csv(serie, SERIE), COLA: a_json(cola),
              Path("RESUMEN.md"): markdown(e, historial), Path("panel.svg"): dibujar(e, serie)})
     for n, causa in e["fallos"].items():

@@ -9,6 +9,8 @@ import unicodedata
 from urllib import error, request
 
 BOT = "Oscfinbot"
+ORIGEN = "https://botfin-telegram.justperiwinkle64.chatgpt.site"
+WEBHOOK = ORIGEN + "/api/telegram"
 MENU = {
     "cartera": "💼 Cartera", "rendimiento": "📈 Rendimiento",
     "mercados": "📊 Mercados", "operaciones": "🧾 Operaciones",
@@ -86,6 +88,7 @@ class Canal:
         if not re.fullmatch(r"[1-9][0-9]{0,15}", chat):
             raise ErrorCanal("TELEGRAM_CHAT_ID debe ser el número de tu chat privado.")
         self.chat = int(chat)
+        self.directo = False
         self._base = f"https://api.telegram.org/bot{token}/"
         self._cliente = request.build_opener(SinRedirecciones())
 
@@ -133,6 +136,11 @@ class Canal:
         chat = self.api("getChat", chat_id=self.chat)
         if chat.get("type") != "private" or chat.get("id") != self.chat:
             raise ErrorCanal("El chat de destino debe ser privado y coincidir con el configurado.")
+        info = self.api("getWebhookInfo")
+        if info.get("url") not in ("", WEBHOOK):
+            raise ErrorCanal("Telegram apunta a otro destino. Se conserva la configuración existente.")
+        self.directo = info["url"] == WEBHOOK
+        return info
 
     def instalar_menu(self):
         self.api("setMyCommands", scope={"type": "chat", "chat_id": self.chat},
@@ -153,6 +161,9 @@ class Canal:
 
     def consultar(self, responder):
         """Confirma el lote después de contestar. Telegram retiene las novedades pendientes."""
+        if self.directo:
+            print("Webhook personal activo. Telegram entrega las consultas directamente.")
+            return 0
         lote = self.api("getUpdates", allowed_updates=["message"], timeout=2, limit=100)
         if not lote:
             return 0
@@ -184,8 +195,8 @@ def comprobar(enviar=False):
     if enviar:
         c.enviar(PRUEBA)
         print("Telegram aceptó el mensaje de prueba. La cartera se mantiene intacta.")
-    elif c.api("getWebhookInfo").get("url"):
-        raise ErrorCanal("Un webhook activo impide consultar los comandos mediante getUpdates.")
+    elif c.directo:
+        print("Identidad del bot, chat privado y dirección del webhook confirmados. Sin envío.")
     else:
         print("Identidad del bot y acceso al chat privado confirmados. Sin envío de mensajes.")
 
