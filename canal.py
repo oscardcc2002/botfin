@@ -1,0 +1,157 @@
+"""Acceso privado a Telegram. No guarda usuarios, mensajes entrantes ni credenciales."""
+import http.client
+import json
+import os
+import re
+import sys
+import time
+from urllib import error, request
+
+BOT = "Oscfinbot"
+MENU = {
+    "cartera": "💼 Cartera", "rendimiento": "📈 Rendimiento",
+    "mercados": "📊 Mercados", "operaciones": "🧾 Operaciones",
+    "estado": "🩺 Estado", "resumen": "📅 Resumen",
+    "prueba": "🧪 Probar Telegram", "ayuda": "❔ Ayuda",
+}
+TECLAS = {label: cmd for cmd, label in MENU.items()}
+PRUEBA = ("✅ Botfin · Telegram conectado\n\n"
+          "Este es un mensaje de prueba. Solo hay dinero virtual.\n"
+          "Elige un botón o escribe /cartera. Las consultas se leen en la próxima "
+          "ejecución programada, aproximadamente cada 15 min.")
+AYUDA = ("Botfin · Simulación en euros\n\n" +
+         "\n".join(f"/{k}  {v}" for k, v in MENU.items()) +
+         "\n\nSolo consultas. Los avisos llegan al simular operaciones, cuando hay "
+         "incidencias y en el resumen de las 21 h de Madrid. La respuesta puede tardar un ciclo.")
+
+
+class ErrorCanal(Exception):
+    """Solo textos seguros para registros públicos."""
+
+
+class SinRedirecciones(request.HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        return None
+
+
+def orden(mensaje, chat):
+    """Ignora terceros, grupos, mensajes reenviados y órdenes para otros bots."""
+    if (mensaje.get("chat", {}).get("type") != "private"
+            or mensaje["chat"].get("id") != chat
+            or mensaje.get("from", {}).get("id") != chat
+            or mensaje.get("from", {}).get("is_bot") or mensaje.get("forward_origin")):
+        return None
+    t = mensaje.get("text", "").strip()
+    if t in TECLAS:
+        return TECLAS[t]
+    if not t.startswith("/"):
+        return None
+    pieces = t[1:].casefold().split()
+    if not pieces:
+        return None
+    cmd, _, destino = pieces[0].partition("@")
+    if destino and destino != BOT.casefold():
+        return None
+    if cmd == "start" and pieces[1:] == ["prueba"]:
+        return "prueba"
+    if cmd in ("start", "menu", "help"):
+        return "ayuda"
+    return cmd if cmd in MENU else "ayuda"
+
+
+class Canal:
+    def __init__(self):
+        token = os.environ.get("TELEGRAM_TOKEN", "").strip()
+        chat = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+        if not re.fullmatch(r"[0-9]{5,16}:[a-zA-Z0-9_-]{20,100}", token):
+            raise ErrorCanal("Revisa el secreto TELEGRAM_TOKEN y usa el token renovado.")
+        if not re.fullmatch(r"[1-9][0-9]{0,15}", chat):
+            raise ErrorCanal("TELEGRAM_CHAT_ID debe ser el número de tu chat privado.")
+        self.chat = int(chat)
+        self._base = f"https://api.telegram.org/bot{token}/"
+        self._cliente = request.build_opener(SinRedirecciones())
+
+    def api(self, metodo, **args):
+        try:
+            req = request.Request(self._base + metodo, json.dumps(args).encode(),
+                                  {"Content-Type": "application/json"})
+            with self._cliente.open(req, timeout=9) as resp:
+                data = json.loads(resp.read(5_000_000))
+            if data.get("ok") is True:
+                return data["result"]
+            code = data.get("error_code")
+        except error.HTTPError as ex:
+            code = ex.code
+        except (OSError, ValueError, KeyError, AttributeError, http.client.HTTPException):
+            code = None
+        info = {
+            400: "Comprueba el ID del chat privado y pulsa Iniciar en el bot.",
+            401: "Token no válido. Actualiza TELEGRAM_TOKEN.",
+            403: "Desbloquea el bot y pulsa Iniciar.",
+            404: "Revisa TELEGRAM_TOKEN.",
+            409: "Hay un webhook u otro lector de comandos activo.",
+            429: "Telegram pide esperar. Se reintentará en otro ciclo.",
+        }
+        raise ErrorCanal(f"{metodo} · " + info.get(code, "Telegram no disponible."))
+
+    def verificar(self):
+        perfil = self.api("getMe")
+        if perfil.get("username", "").casefold() != BOT.casefold():
+            raise ErrorCanal("El token pertenece a otro bot. Revisa TELEGRAM_TOKEN.")
+        chat = self.api("getChat", chat_id=self.chat)
+        if chat.get("type") != "private" or chat.get("id") != self.chat:
+            raise ErrorCanal("El chat de destino debe ser privado y coincidir con el configurado.")
+
+    def instalar_menu(self):
+        self.api("setMyCommands", scope={"type": "chat", "chat_id": self.chat},
+                 commands=[{"command": k, "description": v} for k, v in MENU.items()])
+
+    def enviar(self, texto):
+        botones = list(MENU.values())
+        teclado = [botones[i:i+2] for i in range(0, len(botones), 2)]
+        msg = self.api("sendMessage", chat_id=self.chat, text=texto,
+                       link_preview_options={"is_disabled": True},
+                       reply_markup={"keyboard": teclado, "resize_keyboard": True,
+                                     "is_persistent": True})
+        if msg.get("chat", {}).get("id") != self.chat or not msg.get("message_id"):
+            raise ErrorCanal("Telegram no confirmó el envío al chat configurado.")
+
+    def consultar(self, responder):
+        """Confirma el lote después de contestar. Telegram retiene las novedades pendientes."""
+        lote = self.api("getUpdates", allowed_updates=["message"], timeout=0, limit=100)
+        if not lote:
+            return 0
+        # Un usuario puede pulsar varias veces mientras espera al cron.
+        consultas = dict.fromkeys(orden(u.get("message", {}), self.chat) for u in lote)
+        cantidad = 0
+        for cmd in consultas:
+            if not cmd:
+                continue
+            if cantidad:
+                time.sleep(1.1)
+            respuesta = {"prueba": PRUEBA, "ayuda": AYUDA}.get(cmd)
+            self.enviar(respuesta or responder(cmd))
+            cantidad += 1
+        # La petición puede devolver otro mensaje. Queda sin confirmar hasta el próximo ciclo.
+        self.api("getUpdates", offset=lote[-1]["update_id"] + 1, limit=1, timeout=0,
+                 allowed_updates=["message"])
+        return cantidad
+
+
+def comprobar(enviar=False):
+    c = Canal()
+    c.verificar()
+    if enviar:
+        c.enviar(PRUEBA)
+        print("Telegram aceptó el mensaje de prueba. La cartera se mantiene intacta.")
+    elif c.api("getWebhookInfo").get("url"):
+        raise ErrorCanal("Un webhook activo impide consultar los comandos mediante getUpdates.")
+    else:
+        print("Identidad del bot y acceso al chat privado confirmados. Sin envío de mensajes.")
+
+
+if __name__ == "__main__":
+    try:
+        comprobar(sys.argv[1:] == ["--probar"])
+    except ErrorCanal as error_canal:
+        sys.exit(f"::error::{error_canal}")

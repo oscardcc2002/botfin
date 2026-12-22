@@ -1,0 +1,81 @@
+"""Pruebas sin llamadas externas, sin secretos reales."""
+import os
+import unittest
+from unittest.mock import patch
+from urllib.error import URLError
+
+from canal import BOT, Canal, ErrorCanal, PRUEBA, comprobar, orden
+
+FICTICIO = {"TELEGRAM_TOKEN": "123456:" + "x" * 36, "TELEGRAM_CHAT_ID": "42"}
+
+
+def mensaje(texto, quien=42, tipo="private"):
+    return {"text": texto, "chat": {"type": tipo, "id": quien}, "from": {"id": quien}}
+
+
+class PruebasTelegram(unittest.TestCase):
+    def setUp(self):
+        env = patch.dict(os.environ, FICTICIO)
+        env.start()
+        self.addCleanup(env.stop)
+        self.c = Canal()
+
+    def test_privacidad(self):
+        for m in [mensaje("/cartera", 43), mensaje("/cartera", 42, "group"),
+                  dict(mensaje("/cartera"), **{"from": {"id": 13}}),
+                  dict(mensaje("/ayuda"), forward_origin={"type": "user"}),
+                  mensaje("/resumen@otro_bot"), mensaje("un texto privado"), {}]:
+            self.assertIsNone(orden(m, 42))
+
+    def test_alias(self):
+        for t, cmd in [("/start", "ayuda"), ("/start prueba", "prueba"),
+                       ("/CARTERA@Oscfinbot", "cartera"), ("📈 Rendimiento", "rendimiento"),
+                       ("/estado", "estado"), ("/comprar BTC", "ayuda")]:
+            self.assertEqual(orden(mensaje(t), 42), cmd)
+
+    def test_confirmar_solo_despues(self):
+        updates = [{"update_id": i, "message": mensaje("/cartera", q)}
+                   for i, q in enumerate((42, 42, 45), 150)]
+        with patch.object(self.c, "api", side_effect=[updates, []]) as api, \
+             patch.object(self.c, "enviar") as send:
+            self.assertEqual(self.c.consultar(str.upper), 1)
+            send.assert_called_once_with("CARTERA")
+            self.assertEqual(api.call_args.kwargs["offset"], 153)
+        with patch.object(self.c, "api", return_value=updates) as api, \
+             patch.object(self.c, "enviar", side_effect=ErrorCanal):
+            with self.assertRaises(ErrorCanal):
+                self.c.consultar(str.upper)
+            self.assertEqual(api.call_count, 1)
+
+    def test_sin_filtrar_credenciales(self):
+        with patch.object(self.c._cliente, "open", side_effect=URLError(self.c._base)):
+            with self.assertRaises(ErrorCanal) as result:
+                self.c.api("getMe")
+            self.assertNotIn(FICTICIO["TELEGRAM_TOKEN"], str(result.exception))
+        for k in FICTICIO:
+            with patch.dict(os.environ, {k: ""}), self.assertRaises(ErrorCanal):
+                Canal()
+
+    def test_identidad(self):
+        with patch.object(self.c, "api", return_value={"username": "otro"}):
+            with self.assertRaises(ErrorCanal):
+                self.c.verificar()
+        with patch.object(self.c, "api", side_effect=[
+                {"username": BOT}, {"type": "group", "id": 42}]):
+            with self.assertRaises(ErrorCanal):
+                self.c.verificar()
+
+    def test_solo_manda_en_prueba_manual(self):
+        with patch("canal.Canal") as C:
+            c = C.return_value
+            c.api.return_value = {"url": ""}
+            comprobar()
+            c.enviar.assert_not_called()
+            comprobar(True)
+            c.enviar.assert_called_once_with(PRUEBA)
+
+    def test_mensaje_confirmado(self):
+        with patch.object(self.c, "api", return_value={"message_id": 1, "chat": {"id": 42}}) as api:
+            self.c.enviar("prueba")
+            self.assertEqual(api.call_args.kwargs["chat_id"], 42)
+            self.assertTrue(api.call_args.kwargs["reply_markup"]["keyboard"])
