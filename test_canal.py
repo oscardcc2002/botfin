@@ -66,7 +66,7 @@ class PruebasTelegram(unittest.TestCase):
                 self.c.verificar()
 
     def test_solo_manda_en_prueba_manual(self):
-        with patch("canal.Canal") as C:
+        with patch("canal.Canal") as C, patch("builtins.print"):
             c = C.return_value
             c.api.return_value = {"url": ""}
             comprobar()

@@ -144,7 +144,7 @@ def validar(a, ahora, marca, valor, pares, fuente, periodo=None):
     if len(fechas) < 400:
         raise ErrorPrecio("histórico insuficiente")
     if fechas[-1] != esperada:
-        raise ErrorPrecio("faltan cierres recientes")
+        raise ErrorPrecio(f"último cierre {fechas[-1]}, esperado {esperada}")
     if a.cripto and (fechas[-1] - fechas[-200]).days != 199:
         raise ErrorPrecio("faltan velas recientes")
     return Cotizacion(precio(valor), marca, tuple(historico[d] for d in fechas),
@@ -160,8 +160,8 @@ def binance(a, ahora):
     return validar(a, ahora, marca, trade["price"], pares, "Binance")
 
 
-def yahoo(a, ahora, host):
-    url = f"https://{host}.finance.yahoo.com/v8/finance/chart/{a.simbolo}?range=5y&interval=1d"
+def tramo(a, host, consulta):
+    url = f"https://{host}.finance.yahoo.com/v8/finance/chart/{a.simbolo}?{consulta}&interval=1d"
     r = descargar(url)["chart"]["result"][0]
     m = r["meta"]
     if m["currency"] != "EUR" or m["symbol"].upper() != a.simbolo:
@@ -169,9 +169,21 @@ def yahoo(a, ahora, host):
     zona = UTC if a.cripto else BERLIN
     pares = [(datetime.fromtimestamp(t, zona).date(), p)
              for t, p in zip(r["timestamp"], r["indicators"]["quote"][0]["close"], strict=True)]
+    return m, pares
+
+
+def yahoo(a, ahora, host):
+    # Pedir días explícitos y superponer el tramo más reciente. Los rangos largos
+    # de Yahoo pueden llegar con caché o agregados a una frecuencia inferior.
+    inicio = int((ahora - timedelta(days=5*365)).timestamp())
+    consulta = f"period1={inicio}&period2={int(ahora.timestamp())}" if host == "query1" else "range=5y"
+    _, pares = tramo(a, host, consulta)
+    m, recientes = tramo(a, host, "range=1mo")
+    if len(pares) > 250 and (pares[-1][0] - pares[-250][0]).days > 420:
+        raise ErrorPrecio("el histórico no tiene frecuencia diaria")
     return validar(a, ahora, datetime.fromtimestamp(m["regularMarketTime"], UTC),
-                   m["regularMarketPrice"], pares, "Yahoo Finance",
-                   m.get("currentTradingPeriod", {}).get("regular"))
+                   m["regularMarketPrice"], pares + recientes, "Yahoo Finance",
+                   (m.get("currentTradingPeriod") or {}).get("regular"))
 
 
 def obtener(a, ahora):

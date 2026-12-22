@@ -67,6 +67,14 @@ class PruebasPrecios(unittest.TestCase):
             with self.assertRaises(ErrorPrecio):
                 obtener(self.etf, self.ahora)
 
+    def test_une_el_cierre_que_faltaba(self):
+        meta = {"regularMarketPrice": 121, "regularMarketTime": self.ahora.timestamp(),
+                "currentTradingPeriod": {"regular": self.periodo}}
+        with patch("mercado.tramo", side_effect=[({}, self.pares[:-2]), (meta, self.pares[-4:])]):
+            c = yahoo(self.etf, self.ahora, "query1")
+            self.assertEqual(len(c.cierres), 650)
+            self.assertEqual(c.sesion, self.hoy - timedelta(days=1))
+
     def test_binance_y_respaldo(self):
         marca = self.ahora.timestamp() * 1000
         datos = [[marca-i*86_400_000, 0, 0, 0, 100+i, 0, marca-i*86_400_000+43_200_000]
