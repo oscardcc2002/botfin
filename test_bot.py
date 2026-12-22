@@ -299,6 +299,19 @@ class Ciclo(unittest.TestCase):
             self.assertEqual(enviar.call_count, 2)
         self.assertEqual(archivos(), antes)
 
+    def test_botones_de_la_misma_lectura_usan_la_misma_instantanea(self):
+        from consultas import atender
+        self.ciclo()
+        c = Mock()
+        def responder(fn):
+            for cmd in ("cartera", "estrategia"):
+                self.assertIn("hace 17 min", fn(cmd))
+            return 2
+        c.consultar.side_effect = responder
+        with patch("consultas.leer_json", wraps=bot.leer_json) as leer:
+            self.assertEqual(atender(c, AHORA + timedelta(minutes=17)), 2)
+            leer.assert_called_once_with(bot.CARTERA)
+
     def test_consultas_indican_datos_antiguos_y_no_cargan_precios(self):
         from consultas import atender
         self.ciclo()

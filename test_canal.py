@@ -40,7 +40,7 @@ class PruebasTelegram(unittest.TestCase):
              patch.object(self.c, "enviar") as send:
             with patch("builtins.print"):
                 self.assertEqual(self.c.consultar(str.upper), 1)
-            send.assert_called_once_with("CARTERA")
+            send.assert_called_once_with("CARTERA", en_respuesta=None)
             self.assertEqual(api.call_args.kwargs["offset"], 153)
         with patch.object(self.c, "api", return_value=updates) as api, \
              patch.object(self.c, "enviar", side_effect=ErrorCanal):
@@ -80,3 +80,26 @@ class PruebasTelegram(unittest.TestCase):
             self.c.enviar("prueba")
             self.assertEqual(api.call_args.kwargs["chat_id"], 42)
             self.assertTrue(api.call_args.kwargs["reply_markup"]["keyboard"])
+            self.assertNotIn("reply_parameters", api.call_args.kwargs)
+
+    def test_teclado_android_y_texto(self):
+        for texto, cmd in [("💼 Cartera", "cartera"), ("🧪 Probar Telegram", "prueba"),
+                           ("🧭 Estrategia", "estrategia"), ("🧭️  Estrategia", "estrategia"),
+                           ("Estrategia", "estrategia"), ("evaluación", "evaluacion"),
+                           ("  PROBAR  telegram ", "prueba"), ("Ey", "ayuda")]:
+            self.assertEqual(orden(mensaje(texto), 42), cmd)
+            self.assertIsNone(orden(mensaje(texto, 45), 42))
+
+    def test_cada_respuesta_se_vincula_a_su_boton(self):
+        lote = [{"update_id": i, "message": dict(mensaje(t), message_id=100+i)}
+                for i, t in enumerate(("💼 Cartera", "🧪 Probar Telegram", "🧭 Estrategia"), 1)]
+        lote.append({"update_id": 4, "message": dict(mensaje("💼 Cartera", 43), message_id=900)})
+        confirmacion = {"message_id": 200, "chat": {"id": 42}}
+        with patch.object(self.c, "api", side_effect=[lote] + [confirmacion]*3 + [[]]) as api, \
+             patch("canal.time.sleep"), patch("builtins.print"):
+            self.assertEqual(self.c.consultar(str.upper), 3)
+        enviados = [c.kwargs for c in api.call_args_list if c.args == ("sendMessage",)]
+        self.assertEqual([x["text"] for x in enviados], ["CARTERA", PRUEBA, "ESTRATEGIA"])
+        self.assertEqual([x["reply_parameters"]["message_id"] for x in enviados], [101, 102, 103])
+        self.assertTrue(all(x["reply_parameters"]["allow_sending_without_reply"] for x in enviados))
+        self.assertEqual(api.call_args.kwargs["offset"], 5)

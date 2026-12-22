@@ -5,6 +5,7 @@ import os
 import re
 import sys
 import time
+import unicodedata
 from urllib import error, request
 
 BOT = "Oscfinbot"
@@ -15,17 +16,29 @@ MENU = {
     "estado": "🩺 Estado", "resumen": "📅 Resumen",
     "prueba": "🧪 Probar Telegram", "ayuda": "❔ Ayuda",
 }
-TECLAS = {label: cmd for cmd, label in MENU.items()}
+PANEL = "https://github.com/oscardcc2002/botfin/blob/main/RESUMEN.md"
+
+
+def normalizar(texto):
+    """Aceptar las variantes de emoji, espacios y acentos de los teclados móviles."""
+    texto = unicodedata.normalize("NFD", texto.casefold())
+    return " ".join("".join(c for c in texto if unicodedata.category(c) != "Mn").split())
+
+
+TECLAS = {normalizar(t): cmd for cmd, label in MENU.items()
+          for t in (label, label.split(" ", 1)[1], cmd)}
+TECLAS.update(dict.fromkeys(("ey", "hola", "menu", "inicio", "start"), "ayuda"))
 PRUEBA = ("✅ Botfin · Telegram conectado\n\n"
           "Este es un mensaje de prueba. Solo hay dinero virtual.\n"
           "Elige un botón o escribe /cartera. GitHub programa lecturas cada 5 minutos "
-          "y puede retrasarlas. La cartera se actualiza cada 15 minutos.")
+          "y actualizaciones de cartera cada 15. Ambas pueden retrasarse.\n\n"
+          "Puedes consultar el último saldo sin esperar a la próxima respuesta.\n" + PANEL)
 AYUDA = ("Botfin · Simulación en euros\n\n" +
          "\n".join(f"/{k}  {v}" for k, v in MENU.items()) +
          "\n\nSolo consultas. Los avisos llegan al simular operaciones, cuando hay "
          "incidencias y en el resumen de las 21 h de Madrid. Las lecturas se programan "
          "cada 5 min y pueden retrasarse. Para consultar el último saldo directamente, abre\n"
-         "https://github.com/oscardcc2002/botfin/blob/main/RESUMEN.md")
+         + PANEL)
 
 
 class ErrorCanal(Exception):
@@ -45,10 +58,8 @@ def orden(mensaje, chat):
             or mensaje.get("from", {}).get("is_bot") or mensaje.get("forward_origin")):
         return None
     t = mensaje.get("text", "").strip()
-    if t in TECLAS:
-        return TECLAS[t]
     if not t.startswith("/"):
-        return None
+        return TECLAS.get(normalizar(t))
     pieces = t[1:].casefold().split()
     if not pieces:
         return None
@@ -109,13 +120,16 @@ class Canal:
         self.api("setMyCommands", scope={"type": "chat", "chat_id": self.chat},
                  commands=[{"command": k, "description": v} for k, v in MENU.items()])
 
-    def enviar(self, texto):
+    def enviar(self, texto, *, en_respuesta=None):
         botones = list(MENU.values())
         teclado = [botones[i:i+2] for i in range(0, len(botones), 2)]
+        extra = {}
+        if en_respuesta:
+            extra["reply_parameters"] = {"message_id": en_respuesta, "allow_sending_without_reply": True}
         msg = self.api("sendMessage", chat_id=self.chat, text=texto,
                        link_preview_options={"is_disabled": True},
                        reply_markup={"keyboard": teclado, "resize_keyboard": True,
-                                     "is_persistent": True})
+                                     "is_persistent": True}, **extra)
         if msg.get("chat", {}).get("id") != self.chat or not msg.get("message_id"):
             raise ErrorCanal("Telegram no confirmó el envío al chat configurado.")
 
@@ -125,15 +139,18 @@ class Canal:
         if not lote:
             return 0
         # Un usuario puede pulsar varias veces mientras espera al cron.
-        consultas = dict.fromkeys(orden(u.get("message", {}), self.chat) for u in lote)
+        consultas = {}
+        for u in lote:
+            mensaje = u.get("message", {})
+            cmd = orden(mensaje, self.chat)
+            if cmd:
+                consultas[cmd] = mensaje.get("message_id")
         cantidad = 0
-        for cmd in consultas:
-            if not cmd:
-                continue
+        for cmd, origen in consultas.items():
             if cantidad:
                 time.sleep(1.1)
             respuesta = {"prueba": PRUEBA, "ayuda": AYUDA}.get(cmd)
-            self.enviar(respuesta or responder(cmd))
+            self.enviar(respuesta or responder(cmd), en_respuesta=origen)
             cantidad += 1
         # La petición puede devolver otro mensaje. Queda sin confirmar hasta el próximo ciclo.
         self.api("getUpdates", offset=lote[-1]["update_id"] + 1, limit=1, timeout=0,

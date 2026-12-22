@@ -1,5 +1,6 @@
-"""Responder consultas con la última instantánea. Sin operaciones ni escrituras."""
+"""Responder al mensaje de cada consulta con la última instantánea, en modo de solo lectura."""
 from datetime import datetime, timedelta
+from functools import cache
 import sys
 from bot import CARTERA, HISTORIAL, COLUMNAS, comprobar, filas, leer_json
 from canal import Canal, ErrorCanal
@@ -12,13 +13,20 @@ def atender(canal=None, ahora=None):
     canal.verificar()
     ahora = ahora or datetime.now(UTC)
 
-    def leer_cartera(comando):
+    @cache
+    def instantanea():
         estado = leer_json(CARTERA)
         comprobar(estado)
-        texto = respuesta(comando, estado, filas(HISTORIAL, COLUMNAS))
+        return estado, filas(HISTORIAL, COLUMNAS)
+
+    def leer_cartera(comando):
+        estado, historial = instantanea()
+        texto = respuesta(comando, estado, historial)
         edad = ahora - datetime.fromisoformat(estado["actualizado"])
         if edad > timedelta(minutes=30):
             texto += "\n\n⚠️ Los datos guardados tienen más de 30 minutos. Mira la hora del último ciclo."
+        elif edad >= timedelta(minutes=15):
+            texto += f"\n\nÚltima actualización de la cartera hace {int(edad.total_seconds() // 60)} min."
         return texto
 
     cantidad = canal.consultar(leer_cartera)

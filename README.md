@@ -10,6 +10,8 @@ Cartera virtual de 1.000 € en Bitcoin, Ethereum, Solana y dos ETF. Todas las o
 
 Abre [@Oscfinbot](https://t.me/Oscfinbot?start=prueba), pulsa **Iniciar** y elige una opción del teclado. GitHub programa una lectura de comandos cada cinco minutos y una actualización de precios cada quince. Puede haber retrasos. Si repites un botón antes de la siguiente lectura, recibirás una sola respuesta a esa consulta.
 
+Cada respuesta de Telegram se vincula al mensaje que la originó. También puedes escribir el nombre de un botón sin emoji, por ejemplo «Cartera» o «Estrategia». Escribe «Hola» para ver la ayuda. La hora dentro de cada informe indica cuándo se guardó la cartera. La hora de Telegram indica cuándo se envió el mensaje.
+
 Si quieres consultar el saldo sin esperar, abre [el panel](RESUMEN.md). También puedes abrir [Responder Telegram](https://github.com/oscardcc2002/botfin/actions/workflows/consultas.yml) y pulsar **Run workflow** en `main` para procesar las consultas pendientes con el último saldo guardado. Esta ejecución tiene acceso de solo lectura al repositorio.
 
 | Comando | Qué muestra |
