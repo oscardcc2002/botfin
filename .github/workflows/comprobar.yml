@@ -1,0 +1,33 @@
+name: Verificar Botfin
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['**.py', '.github/workflows/**']
+permissions:
+  contents: read
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Pruebas aisladas
+        run: python3 -B -m unittest discover -v
+      - name: Verificar precios públicos sin operar
+        run: |
+          python3 -B - <<'PY'
+          import datetime as dt
+          from mercado import NOMBRES, instantanea
+          cotizaciones, errores = instantanea(dt.datetime.now(dt.timezone.utc))
+          for nombre in NOMBRES:
+              if nombre in errores:
+                  print(f"::warning::{nombre} · {errores[nombre]}")
+              else:
+                  q = cotizaciones[nombre]
+                  print(f"{nombre} · {q.fuente} · {q.precio:.2f} EUR · {len(q.cierres)} cierres · {q.instante}")
+          if not cotizaciones:
+              raise SystemExit("No se pudo consultar ningún activo")
+          PY
