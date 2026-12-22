@@ -28,6 +28,26 @@ jobs:
               else:
                   q = cotizaciones[nombre]
                   print(f"{nombre} · {q.fuente} · {q.precio:.2f} EUR · {len(q.cierres)} cierres · {q.instante}")
+          # Diagnóstico sin credenciales del último tramo disponible en cada ETF.
+          from mercado import ACTIVOS, descargar, BERLIN
+          for a in ACTIVOS:
+              if a.cripto or a.nombre not in errores:
+                  continue
+              for rango, paso in (("1mo","1d"), ("5d","5m"), ("1d","1m"), ("1mo","1h")):
+                  try:
+                      url = f"https://query1.finance.yahoo.com/v8/finance/chart/{a.simbolo}?range={rango}&interval={paso}"
+                      r = descargar(url)["chart"]["result"][0]
+                      m = r["meta"]
+                      por_dia = {}
+                      for t, v in zip(r["timestamp"],r["indicators"]["quote"][0]["close"]):
+                          if v is not None:
+                              f = dt.datetime.fromtimestamp(t, BERLIN)
+                              por_dia[str(f.date())] = f"{f:%H:%M} {v:.3f}"
+                      print(a.simbolo, rango, paso, "·", str(dt.datetime.fromtimestamp(m["regularMarketTime"], BERLIN)),
+                            m["regularMarketPrice"], m.get("previousClose"), m.get("chartPreviousClose"),
+                            (m.get("currentTradingPeriod") or {}).get("regular"), list(por_dia.items())[-5:])
+                  except (ValueError, KeyError, TypeError, IndexError):
+                      print(a.simbolo, rango, paso, "· no disponible")
           if not cotizaciones:
               raise SystemExit("No se pudo consultar ningún activo")
           PY
