@@ -11,6 +11,7 @@ BOT = "Oscfinbot"
 MENU = {
     "cartera": "💼 Cartera", "rendimiento": "📈 Rendimiento",
     "mercados": "📊 Mercados", "operaciones": "🧾 Operaciones",
+    "estrategia": "🧭 Estrategia", "evaluacion": "🔍 Evaluación",
     "estado": "🩺 Estado", "resumen": "📅 Resumen",
     "prueba": "🧪 Probar Telegram", "ayuda": "❔ Ayuda",
 }

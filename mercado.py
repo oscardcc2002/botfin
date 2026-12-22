@@ -44,6 +44,7 @@ class Cotizacion:
     sesion: date
     fuente: str
     abierta: bool
+    fechas: tuple = ()
 
 
 class ErrorPrecio(ValueError):
@@ -148,7 +149,7 @@ def validar(a, ahora, marca, valor, pares, fuente, periodo=None):
     if a.cripto and (fechas[-1] - fechas[-200]).days != 199:
         raise ErrorPrecio("faltan velas recientes")
     return Cotizacion(precio(valor), marca, tuple(historico[d] for d in fechas),
-                      fechas[-1], fuente, abierta)
+                      fechas[-1], fuente, abierta, tuple(fechas))
 
 
 def binance(a, ahora):
