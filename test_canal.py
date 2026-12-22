@@ -2,7 +2,7 @@
 import os
 import unittest
 from unittest.mock import patch
-from urllib.error import URLError
+from urllib.error import URLError, HTTPError
 
 from canal import BOT, Canal, ErrorCanal, PRUEBA, comprobar, orden
 
@@ -49,13 +49,33 @@ class PruebasTelegram(unittest.TestCase):
             self.assertEqual(api.call_count, 1)
 
     def test_sin_filtrar_credenciales(self):
-        with patch.object(self.c._cliente, "open", side_effect=URLError(self.c._base)):
+        with patch.object(self.c._cliente, "open", side_effect=URLError(self.c._base)), \
+             patch("canal.time.sleep"):
             with self.assertRaises(ErrorCanal) as result:
                 self.c.api("getMe")
             self.assertNotIn(FICTICIO["TELEGRAM_TOKEN"], str(result.exception))
         for k in FICTICIO:
             with patch.dict(os.environ, {k: ""}), self.assertRaises(ErrorCanal):
                 Canal()
+
+    def test_recupera_error_temporal_solo_al_leer(self):
+        from unittest.mock import MagicMock
+        respuesta = MagicMock()
+        respuesta.__enter__.return_value.read.return_value = b'{"ok": true, "result": []}'
+        fallo = HTTPError(self.c._base, 502, "gateway", None, None)
+        with patch("canal.time.sleep") as espera, \
+             patch.object(self.c._cliente, "open", side_effect=[fallo, respuesta]) as abrir:
+            self.assertEqual(self.c.api("getUpdates", offset=123, timeout=0), [])
+            self.assertEqual(abrir.call_count, 2)
+            self.assertEqual(abrir.call_args_list[0].args[0].data, abrir.call_args_list[1].args[0].data)
+            espera.assert_called_once()
+        for metodo, error in [("sendMessage", URLError("red")),
+                              ("getMe", HTTPError(self.c._base, 401, "no", None, None)),
+                              ("getUpdates", HTTPError(self.c._base, 429, "esperar", None, None))]:
+            with patch.object(self.c._cliente, "open", side_effect=error) as abrir:
+                with self.assertRaises(ErrorCanal):
+                    self.c.api(metodo)
+                abrir.assert_called_once()
 
     def test_identidad(self):
         with patch.object(self.c, "api", return_value={"username": "otro"}):

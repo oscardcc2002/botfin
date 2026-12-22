@@ -45,6 +45,10 @@ class ErrorCanal(Exception):
     """Solo textos seguros para registros públicos."""
 
 
+class FalloTemporal(ErrorCanal):
+    """Error de red o del servidor que permite reintentar una consulta."""
+
+
 class SinRedirecciones(request.HTTPRedirectHandler):
     def redirect_request(self, *args, **kwargs):
         return None
@@ -86,6 +90,18 @@ class Canal:
         self._cliente = request.build_opener(SinRedirecciones())
 
     def api(self, metodo, **args):
+        # Si falla la respuesta de sendMessage, Telegram podría haberlo entregado.
+        # Repetir únicamente consultas, con el mismo offset si se confirma un lote.
+        reintentar = metodo in ("getMe", "getChat", "getWebhookInfo", "getUpdates")
+        try:
+            return self._peticion(metodo, **args)
+        except FalloTemporal:
+            if not reintentar:
+                raise
+        time.sleep(1.5)
+        return self._peticion(metodo, **args)
+
+    def _peticion(self, metodo, **args):
         try:
             req = request.Request(self._base + metodo, json.dumps(args).encode(),
                                   {"Content-Type": "application/json"})
@@ -106,6 +122,8 @@ class Canal:
             409: "Hay un webhook u otro lector de comandos activo.",
             429: "Telegram pide esperar. Se reintentará en otro ciclo.",
         }
+        if code is None or code == 408 or (isinstance(code, int) and 500 <= code < 600):
+            raise FalloTemporal(f"{metodo} · Telegram no disponible.")
         raise ErrorCanal(f"{metodo} · " + info.get(code, "Telegram no disponible."))
 
     def verificar(self):
