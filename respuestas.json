@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "actualizado": "2026-12-22T20:27:54+00:00",
+  "menu": {
+    "cartera": "💼 Cartera",
+    "rendimiento": "📈 Rendimiento",
+    "mercados": "📊 Mercados",
+    "operaciones": "🧾 Operaciones",
+    "estrategia": "🧭 Estrategia",
+    "evaluacion": "🔍 Evaluación",
+    "estado": "🩺 Estado",
+    "resumen": "📅 Resumen",
+    "prueba": "🧪 Probar Telegram",
+    "ayuda": "❔ Ayuda"
+  },
+  "respuestas": {
+    "prueba": "✅ Botfin · Telegram conectado\n\nTu mensaje ha llegado directamente. Prueba /cartera o /estrategia.\nLa hora del informe corresponde a la última actualización de la simulación.",
+    "ayuda": "Botfin · Simulación en euros\n\n/cartera  💼 Cartera\n/rendimiento  📈 Rendimiento\n/mercados  📊 Mercados\n/operaciones  🧾 Operaciones\n/estrategia  🧭 Estrategia\n/evaluacion  🔍 Evaluación\n/estado  🩺 Estado\n/resumen  📅 Resumen\n/prueba  🧪 Probar Telegram\n/ayuda  ❔ Ayuda\n\nEscribe un comando o pulsa un botón. Solo puedes consultar datos. Las cotizaciones se actualizan por separado y pueden llegar con retraso.",
+    "cartera": "💼 Cartera  |  Botfin · Simulación\n22/12/2026 · 21:27 · Madrid\n\nPatrimonio · 999,00 €\nHoy · -1,00 € (-0,10 %)\nAcumulado · -1,00 € (-0,10 %)\nEfectivo · 650,00 €\n\nPosiciones abiertas\nS&P 500 · 349,00 € (34,94 %)\nDesde entrada · -1,00 € aprox.\n\nActivo",
+    "rendimiento": "📈 Rendimiento  |  Botfin · Simulación\n22/12/2026 · 21:27 · Madrid\n\nPatrimonio · 999,00 €\nHoy · -1,00 € (-0,10 %)\nAcumulado · -1,00 € (-0,10 %)\nMáximo registrado · 1.000,00 €\nCaída desde el máximo · 0,10 %\nMayor caída observada en v2 · 0,10 %\n\nMovimientos · 1\nVentas con resultado · 0\nAciertos · sin ventas con resultado\nResultado realizado registrado · +0,00 €\nCostes registrados en v2 · 0,00 €\n\nDesde 22/12/2026 · 15:56\nBotfin · -0,02 %\nCesta fija · +0,37 %\nS&P 500 · -0,20 %\nMSCI World · -0,18 %\n\nActivo",
+    "mercados": "📊 Precios en euros  |  Botfin · Simulación\n22/12/2026 · 21:27 · Madrid\n\nBitcoin · 43.093,91 € · abierto\nBinance · 22/12/2026 · 21:27\nEthereum · 1.396,51 € · abierto\nBinance · 22/12/2026 · 21:27\nSolana · 54,76 € · abierto\nBinance · 22/12/2026 · 21:27\nS&P 500 · 737,56 € · fuera de sesión\nYahoo Finance · cierre contrastado · 22/12/2026 · 17:36\nMSCI World · 130,28 € · fuera de sesión\nYahoo Finance · cierre contrastado · 22/12/2026 · 17:35\n\nActivo",
+    "operaciones": "🧾 Últimos movimientos  |  Botfin · Simulación\n22/12/2026 · 21:27 · Madrid\n\n22/12 15:10 · COMPRA S&P 500 a 738,56 €\n\nActivo",
+    "estrategia": "🧭 Estrategia  |  Botfin · Simulación\n22/12/2026 · 21:27 · Madrid\n\nDiferencia entre la media corta y la larga. Dentro de ±0,50 % se mantiene la posición.\n\nBitcoin 20/100 · 2026-12-21\nBajista · -30,64 %\nEthereum 10/100 · 2026-12-21\nBajista · -28,30 %\nSolana 20/100 · 2026-12-21\nBajista · -31,70 %\nS&P 500 20/200 · 2026-12-21\nAlcista · +2,92 %\nMSCI World 20/150 · 2026-12-21\nNeutral · +0,32 %\n\nSeñal calculada con cierres diarios. Se aplican además los límites de riesgo y horario.\n\nActivo",
+    "evaluacion": "🔍 Ensayo histórico  |  Botfin · Simulación\n22/12/2026 · 21:27 · Madrid\n\n180 intervalos por activo. Compara la estrategia de medias con comprar y mantener, con costes.\n\nBitcoin · 24/06/26 – 21/12/26\nMedias -1,10 % · Mantener -21,99 %\nMayor caída de medias 14,15 % · 2 movimientos\n\nEthereum · 24/06/26 – 21/12/26\nMedias +16,53 % · Mantener -2,97 %\nMayor caída de medias 21,69 % · 2 movimientos\n\nSolana · 24/06/26 – 21/12/26\nMedias -6,20 % · Mantener -9,78 %\nMayor caída de medias 31,10 % · 2 movimientos\n\nS&P 500 · 10/04/26 – 21/12/26\nMedias +8,37 % · Mantener +18,09 %\nMayor caída de medias 4,71 % · 4 movimientos\n\nMSCI World · 10/04/26 – 21/12/26\nMedias +11,71 % · Mantener +15,28 %\nMayor caída de medias 7,57 % · 2 movimientos\n\nEstudio por separado, con revisión cada 30 sesiones. El rendimiento de tu cartera se consulta en /rendimiento.\n\nActivo",
+    "estado": "🩺 Estado  |  Botfin · Simulación\n22/12/2026 · 21:27 · Madrid\n\nActivo\nPrecios válidos · 5/5\nCaída actual · 0,10 % de 20 %\n\nMedias por activo (cierres diarios)\nBitcoin · 20/100\nEthereum · 10/100\nSolana · 20/100\nS&P 500 · 20/200\nMSCI World · 20/150",
+    "resumen": "📅 Resumen diario  |  Botfin · Simulación\n22/12/2026 · 21:27 · Madrid\n\nPatrimonio · 999,00 €\nHoy · -1,00 € (-0,10 %)\nAcumulado · -1,00 € (-0,10 %)\nEfectivo · 650,00 €\nOperaciones hoy · 1\nCaída desde máximo · 0,10 %\n\nS&P 500 · 349,00 €\n\nDesde 22/12/2026 · 15:56\nBotfin · -0,02 %\nCesta fija · +0,37 %\nS&P 500 · -0,20 %\nMSCI World · -0,18 %\n\nActivo"
+  },
+  "verificador": "37619eb4e2dccc6c4e0711010f328cf26f27952bea0d37a13160df5afa1c95b4"
+}
