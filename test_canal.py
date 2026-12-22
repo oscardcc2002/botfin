@@ -89,11 +89,25 @@ class PruebasTelegram(unittest.TestCase):
     def test_solo_manda_en_prueba_manual(self):
         with patch("canal.Canal") as C, patch("builtins.print"):
             c = C.return_value
-            c.api.return_value = {"url": ""}
+            c.directo = False
+            c.verificar.return_value = {"url": ""}
             comprobar()
             c.enviar.assert_not_called()
             comprobar(True)
             c.enviar.assert_called_once_with(PRUEBA)
+
+    def test_comprobar_webhook_sin_enviar_ni_mostrar_contenido(self):
+        with patch("canal.Canal") as C, patch("builtins.print") as salida, patch("canal.time.time", return_value=2000):
+            c = C.return_value
+            c.directo = True
+            c.verificar.return_value = {"last_error_date": 1990, "pending_update_count": 1,
+                                        "last_error_message": "texto de prueba confidencial"}
+            comprobar()
+            c.enviar.assert_not_called()
+            texto = str(salida.call_args_list)
+            self.assertIn("::warning::", texto)
+            self.assertIn("hay entregas pendientes", texto)
+            self.assertNotIn("confidencial", texto)
 
     def test_mensaje_confirmado(self):
         with patch.object(self.c, "api", return_value={"message_id": 1, "chat": {"id": 42}}) as api:

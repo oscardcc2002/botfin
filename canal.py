@@ -32,14 +32,14 @@ TECLAS = {normalizar(t): cmd for cmd, label in MENU.items()
 TECLAS.update(dict.fromkeys(("ey", "hola", "menu", "inicio", "start"), "ayuda"))
 PRUEBA = ("✅ Botfin · Telegram conectado\n\n"
           "Este es un mensaje de prueba. Solo hay dinero virtual.\n"
-          "Elige un botón o escribe /cartera. GitHub programa lecturas cada 5 minutos "
-          "y actualizaciones de cartera cada 15. Ambas pueden retrasarse.\n\n"
+          "Elige un botón o escribe /cartera. La hora del informe corresponde "
+          "al último ciclo de la simulación.\n\n"
           "Puedes consultar el último saldo sin esperar a la próxima respuesta.\n" + PANEL)
 AYUDA = ("Botfin · Simulación en euros\n\n" +
          "\n".join(f"/{k}  {v}" for k, v in MENU.items()) +
          "\n\nSolo consultas. Los avisos llegan al simular operaciones, cuando hay "
-         "incidencias y en el resumen de las 21 h de Madrid. Las lecturas se programan "
-         "cada 5 min y pueden retrasarse. Para consultar el último saldo directamente, abre\n"
+         "incidencias y en el resumen diario de Madrid. En modo de respaldo, las consultas "
+         "se leen durante el ciclo de la cartera. Para ver el último saldo, abre\n"
          + PANEL)
 
 
@@ -191,12 +191,16 @@ class Canal:
 
 def comprobar(enviar=False):
     c = Canal()
-    c.verificar()
+    info = c.verificar()
     if enviar:
         c.enviar(PRUEBA)
         print("Telegram aceptó el mensaje de prueba. La cartera se mantiene intacta.")
     elif c.directo:
         print("Identidad del bot, chat privado y dirección del webhook confirmados. Sin envío.")
+        if info.get("last_error_date", 0) > time.time() - 600:
+            print("::warning::Telegram informa de un error de entrega en los últimos 10 minutos.")
+        print("Telegram · " + ("hay entregas pendientes" if info.get("pending_update_count")
+                               else "sin actualizaciones pendientes"))
     else:
         print("Identidad del bot y acceso al chat privado confirmados. Sin envío de mensajes.")
 

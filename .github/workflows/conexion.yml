@@ -8,9 +8,6 @@ on:
         required: true
         default: comprobar
         options: [comprobar, activar, desconectar]
-  push:
-    branches: [main]
-    paths: ['.github/workflows/conexion.yml']
 permissions:
   contents: write
 concurrency:
@@ -18,9 +15,7 @@ concurrency:
   queue: max
 jobs:
   conectar:
-    if: >-
-      github.repository == 'oscardcc2002/botfin' && github.ref == 'refs/heads/main' &&
-      (github.event_name == 'workflow_dispatch' || startsWith(github.event.head_commit.message, 'Conectar Botfin al sitio personal'))
+    if: github.repository == 'oscardcc2002/botfin' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -34,7 +29,7 @@ jobs:
           python3 -B -m unittest discover -q
       - name: Validar el sitio y confirmar la conexión en Telegram
         env:
-          ACCION: ${{ inputs.accion || 'activar' }}
+          ACCION: ${{ inputs.accion }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python3 -B conexion.py "$ACCION"

@@ -1,12 +1,7 @@
-name: Responder Telegram
+name: Responder Telegram sin webhook
 on:
-  # El ciclo de cartera ya responde en los minutos 07, 22, 37 y 52.
-  schedule:
-    - cron: "2,12,17,27,32,42,47,57 * * * *"
+  # Solo para recuperación manual cuando la conexión directa esté desactivada.
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['consultas.py', '.github/workflows/consultas.yml']
 permissions:
   contents: read
 # Serializar con el ciclo de cartera para no confirmar el mismo mensaje dos veces.
