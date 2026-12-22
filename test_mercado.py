@@ -3,7 +3,7 @@ import unittest
 from unittest.mock import patch
 
 from mercado import (ACTIVOS, UTC, BERLIN, ErrorPrecio, horario, sesion_xetra,
-                     validar, obtener, ultima_sesion, binance, yahoo)
+                     validar, obtener, ultima_sesion, binance, yahoo, completar)
 
 
 class PruebasPrecios(unittest.TestCase):
@@ -74,6 +74,21 @@ class PruebasPrecios(unittest.TestCase):
             c = yahoo(self.etf, self.ahora, "query1")
             self.assertEqual(len(c.cierres), 650)
             self.assertEqual(c.sesion, self.hoy - timedelta(days=1))
+
+    def test_huecos_diarios_se_contrastan_sin_inventar_cierres(self):
+        p = self.pares[:-4]
+        velas = [(self.ahora.replace(day=d, hour=17, minute=25), 100.) for d in (18, 21)]
+        def simular(valor=100.25, dia=21):
+            return [({}, velas), ({"chartPreviousClose": 100.12}, [(self.ahora, 103)]),
+                    ({"chartPreviousClose": valor}, [(self.ahora.replace(day=dia), 100)])]
+        with patch("mercado.tramo", side_effect=simular()):
+            nuevos, nota = completar(self.etf, self.ahora, "query1", p)
+        self.assertEqual(dict(nuevos)[self.hoy.replace(day=18)], 100.25)
+        self.assertEqual(dict(nuevos)[self.hoy.replace(day=21)], 100.12)
+        self.assertIn("contrastado", nota)
+        for datos in (simular(80.), simular(dia=22), [({}, [])]):
+            with patch("mercado.tramo", side_effect=datos), self.assertRaises(ErrorPrecio):
+                completar(self.etf, self.ahora, "query1", p)
 
     def test_binance_y_respaldo(self):
         marca = self.ahora.timestamp() * 1000

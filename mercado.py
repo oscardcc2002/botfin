@@ -160,16 +160,55 @@ def binance(a, ahora):
     return validar(a, ahora, marca, trade["price"], pares, "Binance")
 
 
-def tramo(a, host, consulta):
-    url = f"https://{host}.finance.yahoo.com/v8/finance/chart/{a.simbolo}?{consulta}&interval=1d"
+def tramo(a, host, consulta, intervalo="1d"):
+    url = f"https://{host}.finance.yahoo.com/v8/finance/chart/{a.simbolo}?{consulta}&interval={intervalo}"
     r = descargar(url)["chart"]["result"][0]
     m = r["meta"]
     if m["currency"] != "EUR" or m["symbol"].upper() != a.simbolo:
         raise ErrorPrecio("divisa o símbolo incorrecto")
     zona = UTC if a.cripto else BERLIN
-    pares = [(datetime.fromtimestamp(t, zona).date(), p)
+    pares = [(datetime.fromtimestamp(t, zona), p)
              for t, p in zip(r["timestamp"], r["indicators"]["quote"][0]["close"], strict=True)]
+    if intervalo == "1d":
+        pares = [(t.date(), p) for t, p in pares]
     return m, pares
+
+
+def completar(a, ahora, host, pares):
+    """Recuperar cierres omitidos en la serie diaria usando la sesión siguiente.
+
+    chartPreviousClose corresponde a la sesión anterior al inicio del gráfico.
+    Se verifica la fecha de la primera vela y se contrasta con la última vela
+    de 5 minutos de la sesión omitida. Esta vela nunca sustituye al cierre.
+    """
+    dia = ahora.astimezone(BERLIN).date()
+    validos = {d for d, v in pares if v is not None}
+    faltan = []
+    siguiente = dia
+    for _ in range(4):
+        anterior = ultima_sesion(siguiente)
+        if anterior not in validos:
+            faltan.append((anterior, siguiente))
+        siguiente = anterior
+    if not faltan:
+        return pares, ""
+    _, velas = tramo(a, host, "range=5d", "5m")
+    por_hora = {t: v for t, v in velas if v is not None}
+    extra = []
+    for falta, despues in faltan:
+        inicio, final = horario(despues)
+        ultima = horario(falta)[1] - timedelta(minutes=5)
+        if ultima not in por_hora or not sesion_xetra(despues) or inicio >= ahora:
+            raise ErrorPrecio(f"falta confirmar el cierre del {falta}")
+        consulta = f"period1={int(inicio.timestamp())}&period2={int(min(final, ahora).timestamp())}"
+        m, sesion = tramo(a, host, consulta, "5m")
+        if not sesion or sesion[0][0].date() != despues or not m.get("chartPreviousClose"):
+            raise ErrorPrecio(f"falta confirmar el cierre del {falta}")
+        cierre = precio(m["chartPreviousClose"])
+        if abs(cierre / precio(por_hora[ultima]) - 1) > .015:
+            raise ErrorPrecio(f"discrepancia en el cierre del {falta}")
+        extra.append((falta, cierre))
+    return pares + extra, " · cierre contrastado"
 
 
 def yahoo(a, ahora, host):
@@ -181,8 +220,9 @@ def yahoo(a, ahora, host):
     m, recientes = tramo(a, host, "range=1mo")
     if len(pares) > 250 and (pares[-1][0] - pares[-250][0]).days > 420:
         raise ErrorPrecio("el histórico no tiene frecuencia diaria")
+    pares, nota = (pares + recientes, "") if a.cripto else completar(a, ahora, host, pares + recientes)
     return validar(a, ahora, datetime.fromtimestamp(m["regularMarketTime"], UTC),
-                   m["regularMarketPrice"], pares + recientes, "Yahoo Finance",
+                   m["regularMarketPrice"], pares, "Yahoo Finance" + nota,
                    (m.get("currentTradingPeriod") or {}).get("regular"))
 
 
