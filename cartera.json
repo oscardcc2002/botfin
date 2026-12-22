@@ -5,7 +5,7 @@
   "pos": {
     "S&P 500": {
       "u": 0.47318430459272104,
-      "precio": 737.96,
+      "precio": 737.56,
       "base": 350.0,
       "entrada": "2026-12-22 14:10 UTC",
       "estimada": true
@@ -43,8 +43,8 @@
   "version": 2,
   "mercado": {
     "Bitcoin": {
-      "precio": 42353.84,
-      "hora": "2026-12-22T14:56:46.683000+00:00",
+      "precio": 43093.91,
+      "hora": "2026-12-22T20:27:46.657000+00:00",
       "fuente": "Binance",
       "abierto": true,
       "objetivo": 0,
@@ -52,8 +52,8 @@
       "distancia": -0.30643091018220725
     },
     "Ethereum": {
-      "precio": 1373.35,
-      "hora": "2026-12-22T14:56:18.469000+00:00",
+      "precio": 1396.51,
+      "hora": "2026-12-22T20:27:53.822000+00:00",
       "fuente": "Binance",
       "abierto": true,
       "objetivo": 0,
@@ -61,8 +61,8 @@
       "distancia": -0.2830444410074756
     },
     "Solana": {
-      "precio": 53.66,
-      "hora": "2026-12-22T14:56:37.105000+00:00",
+      "precio": 54.76,
+      "hora": "2026-12-22T20:27:55.647000+00:00",
       "fuente": "Binance",
       "abierto": true,
       "objetivo": 0,
@@ -70,25 +70,25 @@
       "distancia": -0.316963229525956
     },
     "S&P 500": {
-      "precio": 737.96,
-      "hora": "2026-12-22T14:41:23+00:00",
+      "precio": 737.56,
+      "hora": "2026-12-22T16:36:07+00:00",
       "fuente": "Yahoo Finance · cierre contrastado",
-      "abierto": true,
+      "abierto": false,
       "objetivo": 1,
       "cierre": "2026-12-21",
       "distancia": 0.02920640355931936
     },
     "MSCI World": {
-      "precio": 130.32,
-      "hora": "2026-12-22T14:41:34+00:00",
+      "precio": 130.275,
+      "hora": "2026-12-22T16:35:50+00:00",
       "fuente": "Yahoo Finance · cierre contrastado",
-      "abierto": true,
+      "abierto": false,
       "objetivo": 0,
       "cierre": "2026-12-21",
       "distancia": 0.003196770730555132
     }
   },
-  "caida_max": 0.000808910582755562,
+  "caida_max": 0.000998184304592753,
   "fallos": {},
   "sesiones": {
     "Bitcoin": "2026-12-21",
@@ -141,7 +141,7 @@
   },
   "inicio_dia": 1000.0,
   "fecha": "2026-12-22",
-  "actualizado": "2026-12-22T14:56:48+00:00",
+  "actualizado": "2026-12-22T20:27:54+00:00",
   "comparacion": {
     "fecha": "2026-12-22T14:56:48+00:00",
     "valor": 999.1910894172445,

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="820" height="610" viewBox="0 0 820 610" role="img">
-<title>Botfin · Simulación · 999,19 €</title>
+<title>Botfin · Simulación · 999,00 €</title>
 <desc>Valor del último ciclo de cada día registrado y composición actual en euros.</desc>
 <defs><linearGradient id="lienzo" x2="1" y2="1"><stop stop-color="#142941"/><stop offset="1" stop-color="#0B1426"/></linearGradient><clipPath id="barra"><rect x="34" y="457" width="752" height="16" rx="8"/></clipPath></defs>
 <rect width="820" height="610" rx="24" fill="url(#lienzo)"/>
@@ -7,16 +7,16 @@
 <path d="M35 42 V32 M44 42 V23 M53 42 V27" stroke="#63EDCA" stroke-width="5" stroke-linecap="round"/>
 <text x="68" y="42" text-anchor="start" font-size="21" font-weight="700" fill="#F5F9FF">BOTFIN</text>
 <text x="170" y="41" text-anchor="start" font-size="14" font-weight="700" fill="#AEC0D4">SIMULACIÓN</text>
-<text x="786" y="41" text-anchor="end" font-size="16" font-weight="400" fill="#AEC0D4">22/12/2026 · 15:56  Madrid</text>
+<text x="786" y="41" text-anchor="end" font-size="16" font-weight="400" fill="#AEC0D4">22/12/2026 · 21:27  Madrid</text>
 <path d="M34 64 L786 64" stroke="#263C56" stroke-width="1"/>
 <text x="34" y="99" text-anchor="start" font-size="18" font-weight="400" fill="#AEC0D4">Patrimonio</text>
-<text x="34" y="147" text-anchor="start" font-size="43" font-weight="700" fill="#F5F9FF">999,19 €</text>
+<text x="34" y="147" text-anchor="start" font-size="43" font-weight="700" fill="#F5F9FF">999,00 €</text>
 <text x="348" y="99" text-anchor="start" font-size="18" font-weight="400" fill="#AEC0D4">Hoy</text>
-<text x="348" y="131" text-anchor="start" font-size="24" font-weight="700" fill="#FFA392">-0,81 €</text>
-<text x="348" y="156" text-anchor="start" font-size="16" font-weight="400" fill="#AEC0D4">-0,08 %</text>
+<text x="348" y="131" text-anchor="start" font-size="24" font-weight="700" fill="#FFA392">-1,00 €</text>
+<text x="348" y="156" text-anchor="start" font-size="16" font-weight="400" fill="#AEC0D4">-0,10 %</text>
 <text x="575" y="99" text-anchor="start" font-size="18" font-weight="400" fill="#AEC0D4">Desde el inicio</text>
-<text x="575" y="131" text-anchor="start" font-size="24" font-weight="700" fill="#FFA392">-0,81 €</text>
-<text x="575" y="156" text-anchor="start" font-size="16" font-weight="400" fill="#AEC0D4">-0,08 %</text>
+<text x="575" y="131" text-anchor="start" font-size="24" font-weight="700" fill="#FFA392">-1,00 €</text>
+<text x="575" y="156" text-anchor="start" font-size="16" font-weight="400" fill="#AEC0D4">-0,10 %</text>
 <path d="M34 181 L786 181" stroke="#263C56" stroke-width="1"/>
 <text x="34" y="214" text-anchor="start" font-size="21" font-weight="700" fill="#F5F9FF">Evolución diaria</text>
 <circle cx="503" cy="208" r="5" fill="#63EDCA"/>
@@ -24,29 +24,29 @@
 <circle cx="628" cy="208" r="5" fill="#A89DFF"/>
 <text x="641" y="214" text-anchor="start" font-size="16" font-weight="400" fill="#AEC0D4">Cesta fija</text>
 <path d="M132 247 L778 247" stroke="#263C56" stroke-width="1"/>
-<text x="118" y="252" text-anchor="end" font-size="14" font-weight="400" fill="#AEC0D4">1.000,19 €</text>
+<text x="118" y="252" text-anchor="end" font-size="14" font-weight="400" fill="#AEC0D4">1.003,85 €</text>
 <path d="M132 301 L778 301" stroke="#263C56" stroke-width="1"/>
-<text x="118" y="306" text-anchor="end" font-size="14" font-weight="400" fill="#AEC0D4">998,44 €</text>
+<text x="118" y="306" text-anchor="end" font-size="14" font-weight="400" fill="#AEC0D4">1.000,93 €</text>
 <path d="M132 355 L778 355" stroke="#263C56" stroke-width="1"/>
-<text x="118" y="360" text-anchor="end" font-size="14" font-weight="400" fill="#AEC0D4">996,69 €</text>
-<circle cx="138.0" cy="324.13" r="5" fill="#A89DFF"/>
-<path d="M138.00 324.13" stroke="#A89DFF" fill="none" stroke-width="3" stroke-linejoin="round"/>
-<circle cx="138.0" cy="277.87" r="5" fill="#63EDCA"/>
-<path d="M138.00 277.87" stroke="#63EDCA" fill="none" stroke-width="3" stroke-linejoin="round"/>
+<text x="118" y="360" text-anchor="end" font-size="14" font-weight="400" fill="#AEC0D4">998,00 €</text>
+<circle cx="138.0" cy="265.46" r="5" fill="#A89DFF"/>
+<path d="M138.00 265.46" stroke="#A89DFF" fill="none" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="138.0" cy="336.54" r="5" fill="#63EDCA"/>
+<path d="M138.00 336.54" stroke="#63EDCA" fill="none" stroke-width="3" stroke-linejoin="round"/>
 <text x="138" y="383" text-anchor="middle" font-size="15" font-weight="400" fill="#AEC0D4">22/12</text>
 <text x="460" y="292" text-anchor="middle" font-size="18" font-weight="700" fill="#F5F9FF">Primera observación</text>
 <text x="460" y="324" text-anchor="middle" font-size="16" font-weight="400" fill="#AEC0D4">La curva se formará con cada nuevo día.</text>
 <path d="M34 405 L786 405" stroke="#263C56" stroke-width="1"/>
 <text x="34" y="439" text-anchor="start" font-size="21" font-weight="700" fill="#F5F9FF">Distribución</text>
-<text x="786" y="439" text-anchor="end" font-size="16" font-weight="400" fill="#AEC0D4">Caída desde el máximo   0,08 %</text>
-<rect x="34.000" y="457" width="489.196" height="16" fill="#A9BBD2" clip-path="url(#barra)"/>
+<text x="786" y="439" text-anchor="end" font-size="16" font-weight="400" fill="#AEC0D4">Caída desde el máximo   0,10 %</text>
+<rect x="34.000" y="457" width="489.288" height="16" fill="#A9BBD2" clip-path="url(#barra)"/>
 <circle cx="40" cy="497" r="5" fill="#A9BBD2"/>
 <text x="53" y="502" text-anchor="start" font-size="16" font-weight="400" fill="#F5F9FF">Efectivo</text>
-<text x="263" y="502" text-anchor="end" font-size="16" font-weight="700" fill="#F5F9FF">65,05 %</text>
-<rect x="523.196" y="457" width="262.804" height="16" fill="#62EAC8" clip-path="url(#barra)"/>
+<text x="263" y="502" text-anchor="end" font-size="16" font-weight="700" fill="#F5F9FF">65,06 %</text>
+<rect x="523.288" y="457" width="262.712" height="16" fill="#62EAC8" clip-path="url(#barra)"/>
 <circle cx="298" cy="497" r="5" fill="#62EAC8"/>
 <text x="311" y="502" text-anchor="start" font-size="16" font-weight="400" fill="#F5F9FF">S&amp;P 500</text>
-<text x="521" y="502" text-anchor="end" font-size="16" font-weight="700" fill="#F5F9FF">34,95 %</text>
+<text x="521" y="502" text-anchor="end" font-size="16" font-weight="700" fill="#F5F9FF">34,94 %</text>
 <circle cx="556" cy="497" r="5" fill="#52637D"/>
 <text x="569" y="502" text-anchor="start" font-size="16" font-weight="400" fill="#AEC0D4">MSCI World</text>
 <text x="779" y="502" text-anchor="end" font-size="16" font-weight="700" fill="#AEC0D4">0,00 %</text>

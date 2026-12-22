@@ -1,12 +1,12 @@
 # Botfin · Cartera virtual
 
-**Activo** · 22/12/2026 · 15:56 (Madrid) · EUR
+**Activo** · 22/12/2026 · 21:27 (Madrid) · EUR
 
 ![Evolución y distribución de la cartera](panel.svg)
 
-**999,19 €** · Hoy -0,81 € (-0,08 %) · Desde el inicio -0,08 %
+**999,00 €** · Hoy -1,00 € (-0,10 %) · Desde el inicio -0,10 %
 
-Efectivo **650,00 €** · Invertido **349,19 €** · Máximo **1.000,00 €**
+Efectivo **650,00 €** · Invertido **349,00 €** · Máximo **1.000,00 €**
 
 ## Distribución
 
@@ -15,18 +15,18 @@ Efectivo **650,00 €** · Invertido **349,19 €** · Máximo **1.000,00 €**
 | Bitcoin | 0,00 € | 0,00 % | — |
 | Ethereum | 0,00 € | 0,00 % | — |
 | Solana | 0,00 € | 0,00 % | — |
-| S&P 500 | 349,19 € | 34,95 % | -0,81 € aprox. |
+| S&P 500 | 349,00 € | 34,94 % | -1,00 € aprox. |
 | MSCI World | 0,00 € | 0,00 % | — |
 
 ## Cotizaciones
 
 | Activo | Precio y hora de Madrid | Estado | Medias | Tendencia |
 |:--|:--|:--|--:|:--|
-| Bitcoin | 42.353,84 € · 22/12/2026 · 15:56 · Binance | Sin posición | 20/100 | Bajista · -30,64 % |
-| Ethereum | 1.373,35 € · 22/12/2026 · 15:56 · Binance | Sin posición | 10/100 | Bajista · -28,30 % |
-| Solana | 53,66 € · 22/12/2026 · 15:56 · Binance | Sin posición | 20/100 | Bajista · -31,70 % |
-| S&P 500 | 737,96 € · 22/12/2026 · 15:41 · Yahoo Finance · cierre contrastado | En cartera | 20/200 | Alcista · +2,92 % |
-| MSCI World | 130,32 € · 22/12/2026 · 15:41 · Yahoo Finance · cierre contrastado | Sin posición | 20/150 | Neutral · +0,32 % |
+| Bitcoin | 43.093,91 € · 22/12/2026 · 21:27 · Binance | Sin posición | 20/100 | Bajista · -30,64 % |
+| Ethereum | 1.396,51 € · 22/12/2026 · 21:27 · Binance | Sin posición | 10/100 | Bajista · -28,30 % |
+| Solana | 54,76 € · 22/12/2026 · 21:27 · Binance | Sin posición | 20/100 | Bajista · -31,70 % |
+| S&P 500 | 737,56 € · 22/12/2026 · 17:36 · Yahoo Finance · cierre contrastado | Fuera de sesión | 20/200 | Alcista · +2,92 % |
+| MSCI World | 130,28 € · 22/12/2026 · 17:35 · Yahoo Finance · cierre contrastado | Fuera de sesión | 20/150 | Neutral · +0,32 % |
 
 ## Rendimiento
 
@@ -35,16 +35,16 @@ Efectivo **650,00 €** · Invertido **349,19 €** · Máximo **1.000,00 €**
 - Aciertos · sin ventas con resultado
 - Resultado realizado registrado · +0,00 €
 - Costes registrados en v2 · 0,00 €
-- Caída actual · 0,08 %
-- Mayor caída observada en v2 · 0,08 %
+- Caída actual · 0,10 %
+- Mayor caída observada en v2 · 0,10 %
 
 ### Comparación desde el mismo momento
 
 - Desde 22/12/2026 · 15:56
-- Botfin · +0,00 %
-- Cesta fija · -0,15 %
-- S&P 500 · -0,15 %
-- MSCI World · -0,15 %
+- Botfin · -0,02 %
+- Cesta fija · +0,37 %
+- S&P 500 · -0,20 %
+- MSCI World · -0,18 %
 
 ## Ensayo histórico por activo
 
