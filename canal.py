@@ -18,12 +18,14 @@ MENU = {
 TECLAS = {label: cmd for cmd, label in MENU.items()}
 PRUEBA = ("✅ Botfin · Telegram conectado\n\n"
           "Este es un mensaje de prueba. Solo hay dinero virtual.\n"
-          "Elige un botón o escribe /cartera. Las consultas se leen en la próxima "
-          "ejecución programada, aproximadamente cada 15 min.")
+          "Elige un botón o escribe /cartera. GitHub programa lecturas cada 5 minutos "
+          "y puede retrasarlas. La cartera se actualiza cada 15 minutos.")
 AYUDA = ("Botfin · Simulación en euros\n\n" +
          "\n".join(f"/{k}  {v}" for k, v in MENU.items()) +
          "\n\nSolo consultas. Los avisos llegan al simular operaciones, cuando hay "
-         "incidencias y en el resumen de las 21 h de Madrid. La respuesta puede tardar un ciclo.")
+         "incidencias y en el resumen de las 21 h de Madrid. Las lecturas se programan "
+         "cada 5 min y pueden retrasarse. Para consultar el último saldo directamente, abre\n"
+         "https://github.com/oscardcc2002/botfin/blob/main/RESUMEN.md")
 
 
 class ErrorCanal(Exception):
@@ -119,7 +121,7 @@ class Canal:
 
     def consultar(self, responder):
         """Confirma el lote después de contestar. Telegram retiene las novedades pendientes."""
-        lote = self.api("getUpdates", allowed_updates=["message"], timeout=0, limit=100)
+        lote = self.api("getUpdates", allowed_updates=["message"], timeout=2, limit=100)
         if not lote:
             return 0
         # Un usuario puede pulsar varias veces mientras espera al cron.
@@ -136,6 +138,8 @@ class Canal:
         # La petición puede devolver otro mensaje. Queda sin confirmar hasta el próximo ciclo.
         self.api("getUpdates", offset=lote[-1]["update_id"] + 1, limit=1, timeout=0,
                  allowed_updates=["message"])
+        if cantidad:
+            print(f"Telegram · {cantidad} respuestas aceptadas en el chat autorizado.")
         return cantidad
 
 

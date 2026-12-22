@@ -38,7 +38,8 @@ class PruebasTelegram(unittest.TestCase):
                    for i, q in enumerate((42, 42, 45), 150)]
         with patch.object(self.c, "api", side_effect=[updates, []]) as api, \
              patch.object(self.c, "enviar") as send:
-            self.assertEqual(self.c.consultar(str.upper), 1)
+            with patch("builtins.print"):
+                self.assertEqual(self.c.consultar(str.upper), 1)
             send.assert_called_once_with("CARTERA")
             self.assertEqual(api.call_args.kwargs["offset"], 153)
         with patch.object(self.c, "api", return_value=updates) as api, \

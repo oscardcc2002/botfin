@@ -1,0 +1,32 @@
+name: Responder Telegram
+on:
+  # El ciclo de cartera ya responde en los minutos 07, 22, 37 y 52.
+  schedule:
+    - cron: "2,12,17,27,32,42,47,57 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['consultas.py', '.github/workflows/consultas.yml']
+permissions:
+  contents: read
+# Serializar con el ciclo de cartera para no confirmar el mismo mensaje dos veces.
+concurrency:
+  group: bot
+  queue: max
+jobs:
+  consultas:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Responder solo al chat privado autorizado
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 -B consultas.py
+      - name: Verificar que se conservó el estado
+        run: git diff --exit-code --quiet -- cartera.json historial.csv evolucion.csv avisos.json RESUMEN.md panel.svg

@@ -8,7 +8,9 @@ Cartera virtual de 1.000 € en Bitcoin, Ethereum, Solana y dos ETF. Todas las o
 
 ## Consultar desde el móvil
 
-Abre [@Oscfinbot](https://t.me/Oscfinbot?start=prueba), pulsa **Iniciar** y elige una opción del teclado. El bot lee las consultas al ejecutarse en GitHub. Si repites un botón antes del siguiente ciclo, recibirás una sola respuesta a esa consulta.
+Abre [@Oscfinbot](https://t.me/Oscfinbot?start=prueba), pulsa **Iniciar** y elige una opción del teclado. GitHub programa una lectura de comandos cada cinco minutos y una actualización de precios cada quince. Puede haber retrasos. Si repites un botón antes de la siguiente lectura, recibirás una sola respuesta a esa consulta.
+
+Si quieres consultar el saldo sin esperar, abre [el panel](RESUMEN.md). También puedes abrir [Responder Telegram](https://github.com/oscardcc2002/botfin/actions/workflows/consultas.yml) y pulsar **Run workflow** en `main` para procesar las consultas pendientes con el último saldo guardado. Esta ejecución tiene acceso de solo lectura al repositorio.
 
 | Comando | Qué muestra |
 |:--|:--|
@@ -27,7 +29,7 @@ Abre [@Oscfinbot](https://t.me/Oscfinbot?start=prueba), pulsa **Iniciar** y elig
 
 ## Frecuencia y avisos
 
-- GitHub Actions programa cuatro ciclos por hora, en los minutos 07, 22, 37 y 52. Puede haber [retrasos o ejecuciones omitidas](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule). El teléfono y el ordenador pueden estar apagados.
+- GitHub Actions programa cuatro ciclos completos por hora, en los minutos 07, 22, 37 y 52. Entre ellos hay dos lecturas independientes de Telegram. Puede haber [retrasos o ejecuciones omitidas](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule). El teléfono y el ordenador pueden estar apagados.
 - El primer ciclo de cada día a partir de las **21:00 de Madrid** prepara un resumen. La variación de hoy se mide desde el último saldo registrado antes del cambio de día en Madrid. El informe de las 21 h es una foto hasta ese momento. Las criptomonedas siguen cotizando.
 - Las compras, las ventas, la protección, los fallos de precios y la recuperación generan avisos. Un fallo continuo del mismo activo genera un aviso al empezar. En caso de fallo de Telegram, el próximo ciclo reintenta los mensajes pendientes, hasta cinco por ciclo.
 - La cartera se guarda en Git antes de entregar los avisos. Una interrupción entre un envío aceptado y su registro podría repetir el mensaje. Si falla GitHub Actions por completo, el bot tampoco puede avisar. Comprueba siempre la hora del último informe.

@@ -275,6 +275,45 @@ class Ciclo(unittest.TestCase):
         with self.assertRaises(FileNotFoundError):
             self.ciclo()
 
+    def test_comandos_entre_ciclos_sin_modificar_la_cartera(self):
+        from canal import Canal
+        from consultas import atender
+        from test_canal import FICTICIO, mensaje
+        self.ciclo()
+        def archivos():
+            return {f: f.read_bytes() for f in Path(".").iterdir() if f.is_file()}
+        antes = archivos()
+        lote = [{"update_id": i, "message": mensaje(cmd)} for i, cmd in
+                enumerate(("/start", "Ey", "/start", "/cartera"), start=10)]
+        with patch.dict("os.environ", FICTICIO):
+            c = Canal()
+        with patch.object(c, "verificar") as verificar, \
+             patch.object(c, "api", side_effect=[lote, [], []]) as api, \
+             patch.object(c, "enviar") as enviar:
+            self.assertEqual(atender(c, AHORA + timedelta(minutes=8)), 2)
+            verificar.assert_called_once()
+            self.assertIn("/ayuda", enviar.call_args_list[0].args[0])
+            self.assertIn("999,48 €", enviar.call_args_list[1].args[0])
+            self.assertEqual(api.call_args.kwargs["offset"], 14)
+            self.assertEqual(atender(c, AHORA + timedelta(minutes=13)), 0)
+            self.assertEqual(enviar.call_count, 2)
+        self.assertEqual(archivos(), antes)
+
+    def test_consultas_indican_datos_antiguos_y_no_cargan_precios(self):
+        from consultas import atender
+        self.ciclo()
+        c = Mock()
+        def responder(fn):
+            self.assertIn("más de 30 minutos", fn("cartera"))
+            return 1
+        c.consultar.side_effect = responder
+        with patch("bot.ciclo", side_effect=AssertionError):
+            self.assertEqual(atender(c, AHORA + timedelta(minutes=31)), 1)
+        c.verificar.side_effect = ErrorCanal("identidad incorrecta")
+        with self.assertRaises(ErrorCanal):
+            atender(c, AHORA)
+        c.consultar.assert_called_once()
+
     def test_no_sobrescribir_un_historial_truncado(self):
         antes = bot.CARTERA.read_bytes()
         bot.HISTORIAL.write_text("fecha,accion,activo,precio,cartera\n2026-12-22\n")
