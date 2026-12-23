@@ -7,7 +7,7 @@
 <path d="M35 42 V32 M44 42 V23 M53 42 V27" stroke="#63EDCA" stroke-width="5" stroke-linecap="round"/>
 <text x="68" y="42" text-anchor="start" font-size="21" font-weight="700" fill="#F5F9FF">BOTFIN</text>
 <text x="170" y="41" text-anchor="start" font-size="14" font-weight="700" fill="#AEC0D4">SIMULACIÓN</text>
-<text x="786" y="41" text-anchor="end" font-size="16" font-weight="400" fill="#AEC0D4">23/12/2026 · 01:43  Madrid</text>
+<text x="786" y="41" text-anchor="end" font-size="16" font-weight="400" fill="#AEC0D4">23/12/2026 · 07:39  Madrid</text>
 <path d="M34 64 L786 64" stroke="#263C56" stroke-width="1"/>
 <text x="34" y="99" text-anchor="start" font-size="18" font-weight="400" fill="#AEC0D4">Patrimonio</text>
 <text x="34" y="147" text-anchor="start" font-size="43" font-weight="700" fill="#F5F9FF">999,00 €</text>
@@ -30,8 +30,8 @@
 <path d="M132 355 L778 355" stroke="#263C56" stroke-width="1"/>
 <text x="118" y="360" text-anchor="end" font-size="14" font-weight="400" fill="#AEC0D4">995,96 €</text>
 <circle cx="138.0" cy="260.7" r="3" fill="#A89DFF"/>
-<circle cx="772.0" cy="290.04" r="5" fill="#A89DFF"/>
-<path d="M138.00 260.70 L772.00 290.04" stroke="#A89DFF" fill="none" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="772.0" cy="304.99" r="5" fill="#A89DFF"/>
+<path d="M138.00 260.70 L772.00 304.99" stroke="#A89DFF" fill="none" stroke-width="3" stroke-linejoin="round"/>
 <circle cx="138.0" cy="341.3" r="3" fill="#63EDCA"/>
 <circle cx="772.0" cy="341.3" r="5" fill="#63EDCA"/>
 <path d="M138.00 341.30 L772.00 341.30" stroke="#63EDCA" fill="none" stroke-width="3" stroke-linejoin="round"/>

@@ -1,6 +1,6 @@
 # Botfin · Cartera virtual
 
-**Datos parciales** · 23/12/2026 · 01:43 (Madrid) · EUR
+**Datos parciales** · 23/12/2026 · 07:39 (Madrid) · EUR
 
 ![Evolución y distribución de la cartera](panel.svg)
 
@@ -27,9 +27,9 @@ Efectivo **650,00 €** · Invertido **349,00 €** · Máximo **1.000,00 €**
 
 | Activo | Precio y hora de Madrid | Estado | Medias | Tendencia |
 |:--|:--|:--|--:|:--|
-| Bitcoin | 44.423,50 € · 23/12/2026 · 01:43 · Binance | Sin posición | 20/100 | Bajista · -31,16 % |
-| Ethereum | 1.432,37 € · 23/12/2026 · 01:43 · Binance | Sin posición | 10/100 | Bajista · -27,56 % |
-| Solana | 55,73 € · 23/12/2026 · 01:43 · Binance | Sin posición | 20/100 | Bajista · -31,99 % |
+| Bitcoin | 44.117,30 € · 23/12/2026 · 07:39 · Binance | Sin posición | 20/100 | Bajista · -31,16 % |
+| Ethereum | 1.422,42 € · 23/12/2026 · 07:39 · Binance | Sin posición | 10/100 | Bajista · -27,56 % |
+| Solana | 54,72 € · 23/12/2026 · 07:39 · Binance | Sin posición | 20/100 | Bajista · -31,99 % |
 | S&P 500 | 737,56 € · 22/12/2026 · 17:36 · Yahoo Finance · cierre contrastado | Sin datos válidos | 20/200 | Sin señal válida |
 | MSCI World | 130,28 € · 22/12/2026 · 17:35 · Yahoo Finance · cierre contrastado | Sin datos válidos | 20/150 | Sin señal válida |
 
@@ -47,7 +47,7 @@ Efectivo **650,00 €** · Invertido **349,00 €** · Máximo **1.000,00 €**
 
 - Desde 22/12/2026 · 15:56
 - Botfin · -0,02 %
-- Cesta fija · +1,12 %
+- Cesta fija · +0,79 %
 - S&P 500 · -0,20 %
 - MSCI World · -0,18 %
 
