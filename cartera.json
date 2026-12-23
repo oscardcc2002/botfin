@@ -1,11 +1,11 @@
 {
   "efectivo": 650.0,
-  "maximo": 1001.1595361243501,
+  "maximo": 1001.433983021014,
   "parado": false,
   "pos": {
     "S&P 500": {
       "u": 0.47318430459272104,
-      "precio": 742.12,
+      "precio": 742.7,
       "base": 350.0,
       "entrada": "2026-12-22 14:10 UTC",
       "estimada": true
@@ -43,8 +43,8 @@
   "version": 2,
   "mercado": {
     "Bitcoin": {
-      "precio": 43817.67,
-      "hora": "2026-12-23T14:27:23.429000+00:00",
+      "precio": 44107.84,
+      "hora": "2026-12-23T20:09:38.016000+00:00",
       "fuente": "Binance",
       "abierto": true,
       "objetivo": 0,
@@ -52,8 +52,8 @@
       "distancia": -0.3115887014954578
     },
     "Ethereum": {
-      "precio": 1406.71,
-      "hora": "2026-12-23T14:27:38.815000+00:00",
+      "precio": 1420.68,
+      "hora": "2026-12-23T20:09:35.926000+00:00",
       "fuente": "Binance",
       "abierto": true,
       "objetivo": 0,
@@ -61,8 +61,8 @@
       "distancia": -0.27563751564455574
     },
     "Solana": {
-      "precio": 54.96,
-      "hora": "2026-12-23T14:27:23.549000+00:00",
+      "precio": 55.65,
+      "hora": "2026-12-23T20:06:19.419000+00:00",
       "fuente": "Binance",
       "abierto": true,
       "objetivo": 0,
@@ -70,19 +70,19 @@
       "distancia": -0.3198689765322522
     },
     "S&P 500": {
-      "precio": 742.12,
-      "hora": "2026-12-23T14:12:29+00:00",
+      "precio": 742.7,
+      "hora": "2026-12-23T16:36:09+00:00",
       "fuente": "Yahoo Finance · cierre contrastado",
-      "abierto": true,
+      "abierto": false,
       "objetivo": 1,
       "cierre": "2026-12-22",
       "distancia": 0.030228316190383575
     },
     "MSCI World": {
-      "precio": 131.15,
-      "hora": "2026-12-23T14:12:06+00:00",
+      "precio": 131.24,
+      "hora": "2026-12-23T16:35:46+00:00",
       "fuente": "Yahoo Finance · cierre contrastado",
-      "abierto": true,
+      "abierto": false,
       "objetivo": 0,
       "cierre": "2026-12-22",
       "distancia": 0.004840574992485358
@@ -141,7 +141,7 @@
   },
   "inicio_dia": 999.0018156954072,
   "fecha": "2026-12-23",
-  "actualizado": "2026-12-23T14:27:37+00:00",
+  "actualizado": "2026-12-23T20:09:44+00:00",
   "comparacion": {
     "fecha": "2026-12-22T14:56:48+00:00",
     "valor": 999.1910894172445,
