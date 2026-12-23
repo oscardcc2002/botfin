@@ -1,11 +1,11 @@
 {
   "efectivo": 650.0,
-  "maximo": 1000.0,
+  "maximo": 1001.1595361243501,
   "parado": false,
   "pos": {
     "S&P 500": {
       "u": 0.47318430459272104,
-      "precio": 737.56,
+      "precio": 742.12,
       "base": 350.0,
       "entrada": "2026-12-22 14:10 UTC",
       "estimada": true
@@ -37,14 +37,14 @@
     "Bitcoin": "2026-12-23",
     "Ethereum": "2026-12-23",
     "Solana": "2026-12-23",
-    "S&P 500": "2026-12-22",
-    "MSCI World": "2026-12-22"
+    "S&P 500": "2026-12-23",
+    "MSCI World": "2026-12-23"
   },
   "version": 2,
   "mercado": {
     "Bitcoin": {
-      "precio": 44117.3,
-      "hora": "2026-12-23T06:39:11.619000+00:00",
+      "precio": 43817.67,
+      "hora": "2026-12-23T14:27:23.429000+00:00",
       "fuente": "Binance",
       "abierto": true,
       "objetivo": 0,
@@ -52,8 +52,8 @@
       "distancia": -0.3115887014954578
     },
     "Ethereum": {
-      "precio": 1422.42,
-      "hora": "2026-12-23T06:39:01.436000+00:00",
+      "precio": 1406.71,
+      "hora": "2026-12-23T14:27:38.815000+00:00",
       "fuente": "Binance",
       "abierto": true,
       "objetivo": 0,
@@ -61,8 +61,8 @@
       "distancia": -0.27563751564455574
     },
     "Solana": {
-      "precio": 54.72,
-      "hora": "2026-12-23T06:39:11.616000+00:00",
+      "precio": 54.96,
+      "hora": "2026-12-23T14:27:23.549000+00:00",
       "fuente": "Binance",
       "abierto": true,
       "objetivo": 0,
@@ -70,35 +70,32 @@
       "distancia": -0.3198689765322522
     },
     "S&P 500": {
-      "precio": 737.56,
-      "hora": "2026-12-22T16:36:07+00:00",
+      "precio": 742.12,
+      "hora": "2026-12-23T14:12:29+00:00",
       "fuente": "Yahoo Finance · cierre contrastado",
-      "abierto": false,
+      "abierto": true,
       "objetivo": 1,
-      "cierre": "2026-12-21",
-      "distancia": 0.02920640355931936
+      "cierre": "2026-12-22",
+      "distancia": 0.030228316190383575
     },
     "MSCI World": {
-      "precio": 130.275,
-      "hora": "2026-12-22T16:35:50+00:00",
+      "precio": 131.15,
+      "hora": "2026-12-23T14:12:06+00:00",
       "fuente": "Yahoo Finance · cierre contrastado",
-      "abierto": false,
+      "abierto": true,
       "objetivo": 0,
-      "cierre": "2026-12-21",
-      "distancia": 0.003196770730555132
+      "cierre": "2026-12-22",
+      "distancia": 0.004840574992485358
     }
   },
   "caida_max": 0.000998184304592753,
-  "fallos": {
-    "MSCI World": "falta confirmar el cierre del 2026-12-22",
-    "S&P 500": "falta confirmar el cierre del 2026-12-22"
-  },
+  "fallos": {},
   "sesiones": {
     "Bitcoin": "2026-12-22",
     "Ethereum": "2026-12-22",
     "Solana": "2026-12-22",
-    "S&P 500": "2026-12-21",
-    "MSCI World": "2026-12-21"
+    "S&P 500": "2026-12-22",
+    "MSCI World": "2026-12-22"
   },
   "estudios": {
     "Bitcoin": {
@@ -126,25 +123,25 @@
       "movimientos": 2
     },
     "S&P 500": {
-      "desde": "2026-04-10",
-      "hasta": "2026-12-21",
+      "desde": "2026-04-13",
+      "hasta": "2026-12-22",
       "tendencia": 0.08367982602900703,
-      "mantener": 0.18094071183256477,
+      "mantener": 0.17531727877698589,
       "caida": 0.0470663325859626,
       "movimientos": 4
     },
     "MSCI World": {
-      "desde": "2026-04-10",
-      "hasta": "2026-12-21",
-      "tendencia": 0.11708897296771958,
-      "mantener": 0.15284180946829573,
+      "desde": "2026-04-13",
+      "hasta": "2026-12-22",
+      "tendencia": 0.1142663690915331,
+      "mantener": 0.14997974575658213,
       "caida": 0.07568999724937941,
       "movimientos": 2
     }
   },
   "inicio_dia": 999.0018156954072,
   "fecha": "2026-12-23",
-  "actualizado": "2026-12-23T06:39:10+00:00",
+  "actualizado": "2026-12-23T14:27:37+00:00",
   "comparacion": {
     "fecha": "2026-12-22T14:56:48+00:00",
     "valor": 999.1910894172445,
