@@ -43,8 +43,8 @@
   "version": 2,
   "mercado": {
     "Bitcoin": {
-      "precio": 46513.88,
-      "hora": "2026-12-26T00:16:02.406000+00:00",
+      "precio": 45716.29,
+      "hora": "2026-12-26T06:16:17.056000+00:00",
       "fuente": "Binance",
       "abierto": true,
       "objetivo": 0,
@@ -52,8 +52,8 @@
       "distancia": -0.2999010410047166
     },
     "Ethereum": {
-      "precio": 1479.66,
-      "hora": "2026-12-26T00:15:49.791000+00:00",
+      "precio": 1456.13,
+      "hora": "2026-12-26T06:16:45.128000+00:00",
       "fuente": "Binance",
       "abierto": true,
       "objetivo": 0,
@@ -61,8 +61,8 @@
       "distancia": -0.24454935657163546
     },
     "Solana": {
-      "precio": 57.19,
-      "hora": "2026-12-26T00:16:30.288000+00:00",
+      "precio": 55.95,
+      "hora": "2026-12-26T06:16:41.527000+00:00",
       "fuente": "Binance",
       "abierto": true,
       "objetivo": 0,
@@ -141,7 +141,7 @@
   },
   "inicio_dia": 1001.433983021014,
   "fecha": "2026-12-26",
-  "actualizado": "2026-12-26T00:16:38+00:00",
+  "actualizado": "2026-12-26T06:16:43+00:00",
   "comparacion": {
     "fecha": "2026-12-22T14:56:48+00:00",
     "valor": 999.1910894172445,
