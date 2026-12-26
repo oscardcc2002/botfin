@@ -1,6 +1,6 @@
 # Botfin · Cartera virtual
 
-**Activo** · 25/12/2026 · 21:16 (Madrid) · EUR
+**Activo** · 26/12/2026 · 01:16 (Madrid) · EUR
 
 ![Evolución y distribución de la cartera](panel.svg)
 
@@ -22,9 +22,9 @@ Efectivo **650,00 €** · Invertido **351,43 €** · Máximo **1.001,43 €**
 
 | Activo | Precio y hora de Madrid | Estado | Medias | Tendencia |
 |:--|:--|:--|--:|:--|
-| Bitcoin | 46.097,43 € · 25/12/2026 · 21:16 · Binance | Sin posición | 20/100 | Bajista · -30,75 % |
-| Ethereum | 1.471,20 € · 25/12/2026 · 21:16 · Binance | Sin posición | 10/100 | Bajista · -25,78 % |
-| Solana | 56,84 € · 25/12/2026 · 21:16 · Binance | Sin posición | 20/100 | Bajista · -31,73 % |
+| Bitcoin | 46.513,88 € · 26/12/2026 · 01:16 · Binance | Sin posición | 20/100 | Bajista · -29,99 % |
+| Ethereum | 1.479,66 € · 26/12/2026 · 01:15 · Binance | Sin posición | 10/100 | Bajista · -24,45 % |
+| Solana | 57,19 € · 26/12/2026 · 01:16 · Binance | Sin posición | 20/100 | Bajista · -31,18 % |
 | S&P 500 | 742,70 € · 23/12/2026 · 17:36 · Yahoo Finance · cierre contrastado | Fuera de sesión | 20/200 | Alcista · +3,31 % |
 | MSCI World | 131,24 € · 23/12/2026 · 17:35 · Yahoo Finance · cierre contrastado | Fuera de sesión | 20/150 | Alcista · +0,79 % |
 
@@ -42,7 +42,7 @@ Efectivo **650,00 €** · Invertido **351,43 €** · Máximo **1.001,43 €**
 
 - Desde 22/12/2026 · 15:56
 - Botfin · +0,22 %
-- Cesta fija · +2,51 %
+- Cesta fija · +2,73 %
 - S&P 500 · +0,49 %
 - MSCI World · +0,55 %
 
@@ -52,9 +52,9 @@ Efectivo **650,00 €** · Invertido **351,43 €** · Máximo **1.001,43 €**
 
 | Activo | Periodo | Medias | Mantener | Mayor caída de medias | Movimientos |
 |:--|:--|--:|--:|--:|--:|
-| Bitcoin | 27/06/26 – 24/12/26 | -1,10 % | -12,97 % | 14,15 % | 2 |
-| Ethereum | 27/06/26 – 24/12/26 | +16,53 % | +5,34 % | 21,69 % | 2 |
-| Solana | 27/06/26 – 24/12/26 | -6,20 % | -7,67 % | 31,10 % | 2 |
+| Bitcoin | 28/06/26 – 25/12/26 | -1,10 % | -11,04 % | 14,15 % | 2 |
+| Ethereum | 28/06/26 – 25/12/26 | +16,53 % | +7,39 % | 21,69 % | 2 |
+| Solana | 28/06/26 – 25/12/26 | -6,20 % | -8,66 % | 31,10 % | 2 |
 | S&P 500 | 14/04/26 – 23/12/26 | +8,37 % | +17,02 % | 4,71 % | 4 |
 | MSCI World | 14/04/26 – 23/12/26 | +12,25 % | +14,58 % | 7,57 % | 2 |
 
