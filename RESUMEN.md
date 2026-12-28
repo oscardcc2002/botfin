@@ -1,12 +1,12 @@
 # Botfin · Cartera virtual
 
-**Activo** · 28/12/2026 · 04:00 (Madrid) · EUR
+**Activo** · 28/12/2026 · 12:13 (Madrid) · EUR
 
 ![Evolución y distribución de la cartera](panel.svg)
 
-**1.001,43 €** · Hoy +0,00 € (+0,00 %) · Desde el inicio +0,14 %
+**1.003,65 €** · Hoy +2,22 € (+0,22 %) · Desde el inicio +0,37 %
 
-Efectivo **650,00 €** · Invertido **351,43 €** · Máximo **1.001,43 €**
+Efectivo **298,54 €** · Invertido **705,11 €** · Máximo **1.004,18 €**
 
 ## Distribución
 
@@ -15,36 +15,36 @@ Efectivo **650,00 €** · Invertido **351,43 €** · Máximo **1.001,43 €**
 | Bitcoin | 0,00 € | 0,00 % | — |
 | Ethereum | 0,00 € | 0,00 % | — |
 | Solana | 0,00 € | 0,00 % | — |
-| S&P 500 | 351,43 € | 35,09 % | +1,43 € aprox. |
-| MSCI World | 0,00 € | 0,00 % | — |
+| S&P 500 | 354,18 € | 35,29 % | +4,18 € aprox. |
+| MSCI World | 350,94 € | 34,97 % | -0,53 € |
 
 ## Cotizaciones
 
 | Activo | Precio y hora de Madrid | Estado | Medias | Tendencia |
 |:--|:--|:--|--:|:--|
-| Bitcoin | 45.376,68 € · 28/12/2026 · 04:00 · Binance | Sin posición | 20/100 | Bajista · -29,03 % |
-| Ethereum | 1.457,98 € · 28/12/2026 · 04:00 · Binance | Sin posición | 10/100 | Bajista · -22,05 % |
-| Solana | 55,29 € · 28/12/2026 · 03:59 · Binance | Sin posición | 20/100 | Bajista · -30,47 % |
-| S&P 500 | 742,70 € · 23/12/2026 · 17:36 · Yahoo Finance · cierre contrastado | Fuera de sesión | 20/200 | Alcista · +3,31 % |
-| MSCI World | 131,24 € · 23/12/2026 · 17:35 · Yahoo Finance · cierre contrastado | Fuera de sesión | 20/150 | Alcista · +0,79 % |
+| Bitcoin | 45.263,00 € · 28/12/2026 · 12:12 · Binance | Sin posición | 20/100 | Bajista · -29,03 % |
+| Ethereum | 1.441,98 € · 28/12/2026 · 12:12 · Binance | Sin posición | 10/100 | Bajista · -22,05 % |
+| Solana | 55,02 € · 28/12/2026 · 12:12 · Binance | Sin posición | 20/100 | Bajista · -30,47 % |
+| S&P 500 | 748,50 € · 28/12/2026 · 11:57 · Yahoo Finance · cierre contrastado | En cartera | 20/200 | Alcista · +3,31 % |
+| MSCI World | 132,06 € · 28/12/2026 · 11:56 · Yahoo Finance · cierre contrastado | En cartera | 20/150 | Alcista · +0,79 % |
 
 ## Rendimiento
 
-- Movimientos · 1
+- Movimientos · 2
 - Ventas con resultado · 0
 - Aciertos · sin ventas con resultado
 - Resultado realizado registrado · +0,00 €
-- Costes registrados en v2 · 0,00 €
-- Caída actual · 0,00 %
+- Costes registrados en v2 · 0,53 €
+- Caída actual · 0,05 %
 - Mayor caída observada en v2 · 0,10 %
 
 ### Comparación desde el mismo momento
 
 - Desde 22/12/2026 · 15:56
-- Botfin · +0,22 %
-- Cesta fija · +1,95 %
-- S&P 500 · +0,49 %
-- MSCI World · +0,55 %
+- Botfin · +0,45 %
+- Cesta fija · +2,25 %
+- S&P 500 · +1,28 %
+- MSCI World · +1,18 %
 
 ## Ensayo histórico por activo
 
@@ -64,6 +64,7 @@ El ensayo revisa las medias cada 30 sesiones usando solo datos anteriores a cada
 
 | Hora de Madrid | Movimiento | Precio | Resultado |
 |:--|:--|--:|--:|
+| 28/12 12:13 | COMPRA · MSCI World | 132,06 € | — |
 | 22/12 15:10 | COMPRA · S&P 500 | 738,56 € | — |
 
 [Historial completo](historial.csv) · [Evolución diaria](evolucion.csv) · [Guía de uso](README.md)

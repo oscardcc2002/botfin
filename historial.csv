@@ -1,2 +1,3 @@
 fecha,accion,activo,precio,cartera,unidades,importe_bruto,coste,resultado_neto,motivo
 2026-12-22 14:10 UTC,COMPRA,S&P 500,738.56,999.48,,,,,
+2026-12-28 11:13 UTC,COMPRA,MSCI World,132.060000,1003.65,2.657392582980,351.462458,0.527194,,Tendencia
