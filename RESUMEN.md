@@ -1,12 +1,12 @@
 # Botfin · Cartera virtual
 
-**Activo** · 28/12/2026 · 12:13 (Madrid) · EUR
+**Activo** · 28/12/2026 · 22:36 (Madrid) · EUR
 
 ![Evolución y distribución de la cartera](panel.svg)
 
-**1.003,65 €** · Hoy +2,22 € (+0,22 %) · Desde el inicio +0,37 %
+**1.004,89 €** · Hoy +3,46 € (+0,35 %) · Desde el inicio +0,49 %
 
-Efectivo **298,54 €** · Invertido **705,11 €** · Máximo **1.004,18 €**
+Efectivo **298,54 €** · Invertido **706,36 €** · Máximo **1.004,89 €**
 
 ## Distribución
 
@@ -15,18 +15,18 @@ Efectivo **298,54 €** · Invertido **705,11 €** · Máximo **1.004,18 €**
 | Bitcoin | 0,00 € | 0,00 % | — |
 | Ethereum | 0,00 € | 0,00 % | — |
 | Solana | 0,00 € | 0,00 % | — |
-| S&P 500 | 354,18 € | 35,29 % | +4,18 € aprox. |
-| MSCI World | 350,94 € | 34,97 % | -0,53 € |
+| S&P 500 | 354,72 € | 35,30 % | +4,72 € aprox. |
+| MSCI World | 351,64 € | 34,99 % | +0,18 € |
 
 ## Cotizaciones
 
 | Activo | Precio y hora de Madrid | Estado | Medias | Tendencia |
 |:--|:--|:--|--:|:--|
-| Bitcoin | 45.263,00 € · 28/12/2026 · 12:12 · Binance | Sin posición | 20/100 | Bajista · -29,03 % |
-| Ethereum | 1.441,98 € · 28/12/2026 · 12:12 · Binance | Sin posición | 10/100 | Bajista · -22,05 % |
-| Solana | 55,02 € · 28/12/2026 · 12:12 · Binance | Sin posición | 20/100 | Bajista · -30,47 % |
-| S&P 500 | 748,50 € · 28/12/2026 · 11:57 · Yahoo Finance · cierre contrastado | En cartera | 20/200 | Alcista · +3,31 % |
-| MSCI World | 132,06 € · 28/12/2026 · 11:56 · Yahoo Finance · cierre contrastado | En cartera | 20/150 | Alcista · +0,79 % |
+| Bitcoin | 45.680,18 € · 28/12/2026 · 22:36 · Binance | Sin posición | 20/100 | Bajista · -29,03 % |
+| Ethereum | 1.462,60 € · 28/12/2026 · 22:36 · Binance | Sin posición | 10/100 | Bajista · -22,05 % |
+| Solana | 55,64 € · 28/12/2026 · 22:36 · Binance | Sin posición | 20/100 | Bajista · -30,47 % |
+| S&P 500 | 749,64 € · 28/12/2026 · 17:35 · Yahoo Finance · cierre contrastado | Fuera de sesión | 20/200 | Alcista · +3,31 % |
+| MSCI World | 132,32 € · 28/12/2026 · 17:35 · Yahoo Finance · cierre contrastado | Fuera de sesión | 20/150 | Alcista · +0,79 % |
 
 ## Rendimiento
 
@@ -35,16 +35,16 @@ Efectivo **298,54 €** · Invertido **705,11 €** · Máximo **1.004,18 €**
 - Aciertos · sin ventas con resultado
 - Resultado realizado registrado · +0,00 €
 - Costes registrados en v2 · 0,53 €
-- Caída actual · 0,05 %
+- Caída actual · 0,00 %
 - Mayor caída observada en v2 · 0,10 %
 
 ### Comparación desde el mismo momento
 
 - Desde 22/12/2026 · 15:56
-- Botfin · +0,45 %
-- Cesta fija · +2,25 %
-- S&P 500 · +1,28 %
-- MSCI World · +1,18 %
+- Botfin · +0,57 %
+- Cesta fija · +2,74 %
+- S&P 500 · +1,43 %
+- MSCI World · +1,39 %
 
 ## Ensayo histórico por activo
 
