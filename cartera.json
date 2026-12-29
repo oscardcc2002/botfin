@@ -1,18 +1,18 @@
 {
   "efectivo": 298.53754180432196,
-  "maximo": 1005.5373670116102,
+  "maximo": 1006.5800735890979,
   "parado": false,
   "pos": {
     "S&P 500": {
       "u": 0.47318430459272104,
-      "precio": 750.38,
+      "precio": 751.32,
       "base": 350.0,
       "entrada": "2026-12-22 14:10 UTC",
       "estimada": true
     },
     "MSCI World": {
       "u": 2.6573925829803464,
-      "precio": 132.435,
+      "precio": 132.66,
       "base": 351.46245819567804,
       "entrada": "2026-12-28 11:13 UTC"
     }
@@ -49,8 +49,8 @@
   "version": 2,
   "mercado": {
     "Bitcoin": {
-      "precio": 45260.07,
-      "hora": "2026-12-29T12:21:23.017000+00:00",
+      "precio": 45091.38,
+      "hora": "2026-12-29T20:16:05.201000+00:00",
       "fuente": "Binance",
       "abierto": true,
       "objetivo": 0,
@@ -58,8 +58,8 @@
       "distancia": -0.2855952587935139
     },
     "Ethereum": {
-      "precio": 1449.65,
-      "hora": "2026-12-29T12:20:29.725000+00:00",
+      "precio": 1443.05,
+      "hora": "2026-12-29T20:16:02.017000+00:00",
       "fuente": "Binance",
       "abierto": true,
       "objetivo": 0,
@@ -67,8 +67,8 @@
       "distancia": -0.21408317174048286
     },
     "Solana": {
-      "precio": 55.68,
-      "hora": "2026-12-29T12:20:20.869000+00:00",
+      "precio": 55.5,
+      "hora": "2026-12-29T20:16:08.942000+00:00",
       "fuente": "Binance",
       "abierto": true,
       "objetivo": 0,
@@ -76,19 +76,19 @@
       "distancia": -0.30021043506584266
     },
     "S&P 500": {
-      "precio": 750.38,
-      "hora": "2026-12-29T12:06:22+00:00",
+      "precio": 751.32,
+      "hora": "2026-12-29T16:35:58+00:00",
       "fuente": "Yahoo Finance",
-      "abierto": true,
+      "abierto": false,
       "objetivo": 1,
       "cierre": "2026-12-28",
       "distancia": 0.03412194034203608
     },
     "MSCI World": {
-      "precio": 132.435,
-      "hora": "2026-12-29T12:05:52+00:00",
+      "precio": 132.66,
+      "hora": "2026-12-29T16:35:51+00:00",
       "fuente": "Yahoo Finance",
-      "abierto": true,
+      "abierto": false,
       "objetivo": 1,
       "cierre": "2026-12-28",
       "distancia": 0.008743792139595419
@@ -147,7 +147,7 @@
   },
   "inicio_dia": 1004.8948974420837,
   "fecha": "2026-12-29",
-  "actualizado": "2026-12-29T12:21:29+00:00",
+  "actualizado": "2026-12-29T20:16:08+00:00",
   "comparacion": {
     "fecha": "2026-12-22T14:56:48+00:00",
     "valor": 999.1910894172445,
