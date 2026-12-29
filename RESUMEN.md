@@ -1,10 +1,10 @@
 # Botfin · Cartera virtual
 
-**Activo** · 28/12/2026 · 22:36 (Madrid) · EUR
+**Activo** · 29/12/2026 · 04:59 (Madrid) · EUR
 
 ![Evolución y distribución de la cartera](panel.svg)
 
-**1.004,89 €** · Hoy +3,46 € (+0,35 %) · Desde el inicio +0,49 %
+**1.004,89 €** · Hoy +0,00 € (+0,00 %) · Desde el inicio +0,49 %
 
 Efectivo **298,54 €** · Invertido **706,36 €** · Máximo **1.004,89 €**
 
@@ -22,11 +22,11 @@ Efectivo **298,54 €** · Invertido **706,36 €** · Máximo **1.004,89 €**
 
 | Activo | Precio y hora de Madrid | Estado | Medias | Tendencia |
 |:--|:--|:--|--:|:--|
-| Bitcoin | 45.680,18 € · 28/12/2026 · 22:36 · Binance | Sin posición | 20/100 | Bajista · -29,03 % |
-| Ethereum | 1.462,60 € · 28/12/2026 · 22:36 · Binance | Sin posición | 10/100 | Bajista · -22,05 % |
-| Solana | 55,64 € · 28/12/2026 · 22:36 · Binance | Sin posición | 20/100 | Bajista · -30,47 % |
-| S&P 500 | 749,64 € · 28/12/2026 · 17:35 · Yahoo Finance · cierre contrastado | Fuera de sesión | 20/200 | Alcista · +3,31 % |
-| MSCI World | 132,32 € · 28/12/2026 · 17:35 · Yahoo Finance · cierre contrastado | Fuera de sesión | 20/150 | Alcista · +0,79 % |
+| Bitcoin | 46.024,00 € · 29/12/2026 · 04:59 · Binance | Sin posición | 20/100 | Bajista · -28,56 % |
+| Ethereum | 1.482,24 € · 29/12/2026 · 04:58 · Binance | Sin posición | 10/100 | Bajista · -21,41 % |
+| Solana | 56,39 € · 29/12/2026 · 04:57 · Binance | Sin posición | 20/100 | Bajista · -30,02 % |
+| S&P 500 | 749,64 € · 28/12/2026 · 17:35 · Yahoo Finance | Fuera de sesión | 20/200 | Alcista · +3,41 % |
+| MSCI World | 132,32 € · 28/12/2026 · 17:35 · Yahoo Finance | Fuera de sesión | 20/150 | Alcista · +0,87 % |
 
 ## Rendimiento
 
@@ -42,7 +42,7 @@ Efectivo **298,54 €** · Invertido **706,36 €** · Máximo **1.004,89 €**
 
 - Desde 22/12/2026 · 15:56
 - Botfin · +0,57 %
-- Cesta fija · +2,74 %
+- Cesta fija · +3,11 %
 - S&P 500 · +1,43 %
 - MSCI World · +1,39 %
 
@@ -52,11 +52,11 @@ Efectivo **298,54 €** · Invertido **706,36 €** · Máximo **1.004,89 €**
 
 | Activo | Periodo | Medias | Mantener | Mayor caída de medias | Movimientos |
 |:--|:--|--:|--:|--:|--:|
-| Bitcoin | 30/06/26 – 27/12/26 | -1,10 % | -10,54 % | 14,15 % | 2 |
-| Ethereum | 30/06/26 – 27/12/26 | +16,53 % | +6,87 % | 21,69 % | 2 |
-| Solana | 30/06/26 – 27/12/26 | -6,20 % | -13,56 % | 31,10 % | 2 |
-| S&P 500 | 14/04/26 – 23/12/26 | +8,37 % | +17,02 % | 4,71 % | 4 |
-| MSCI World | 14/04/26 – 23/12/26 | +12,25 % | +14,58 % | 7,57 % | 2 |
+| Bitcoin | 01/07/26 – 28/12/26 | -1,10 % | -13,20 % | 14,15 % | 2 |
+| Ethereum | 01/07/26 – 28/12/26 | +16,53 % | +4,01 % | 21,69 % | 2 |
+| Solana | 01/07/26 – 28/12/26 | -6,20 % | -17,51 % | 31,10 % | 2 |
+| S&P 500 | 14/04/26 – 28/12/26 | +8,37 % | +18,11 % | 4,71 % | 4 |
+| MSCI World | 14/04/26 – 28/12/26 | +13,18 % | +15,52 % | 7,57 % | 2 |
 
 El ensayo revisa las medias cada 30 sesiones usando solo datos anteriores a cada bloque. No reproduce la asignación conjunta ni la protección global. [Método y límites](README.md#ensayo-histórico).
 
