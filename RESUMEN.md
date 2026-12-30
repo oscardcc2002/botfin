@@ -1,12 +1,12 @@
 # Botfin · Cartera virtual
 
-**Activo** · 30/12/2026 · 09:35 (Madrid) · EUR
+**Activo** · 30/12/2026 · 17:29 (Madrid) · EUR
 
 ![Evolución y distribución de la cartera](panel.svg)
 
-**1.008,67 €** · Hoy +2,09 € (+0,21 %) · Desde el inicio +0,87 %
+**1.010,69 €** · Hoy +4,11 € (+0,41 %) · Desde el inicio +1,07 %
 
-Efectivo **298,54 €** · Invertido **710,13 €** · Máximo **1.008,67 €**
+Efectivo **298,54 €** · Invertido **712,16 €** · Máximo **1.010,69 €**
 
 ## Distribución
 
@@ -15,18 +15,18 @@ Efectivo **298,54 €** · Invertido **710,13 €** · Máximo **1.008,67 €**
 | Bitcoin | 0,00 € | 0,00 % | — |
 | Ethereum | 0,00 € | 0,00 % | — |
 | Solana | 0,00 € | 0,00 % | — |
-| S&P 500 | 356,43 € | 35,34 % | +6,43 € aprox. |
-| MSCI World | 353,70 € | 35,07 % | +2,24 € |
+| S&P 500 | 357,70 € | 35,39 % | +7,70 € aprox. |
+| MSCI World | 354,46 € | 35,07 % | +2,99 € |
 
 ## Cotizaciones
 
 | Activo | Precio y hora de Madrid | Estado | Medias | Tendencia |
 |:--|:--|:--|--:|:--|
-| Bitcoin | 45.819,92 € · 30/12/2026 · 09:34 · Binance | Sin posición | 20/100 | Bajista · -28,36 % |
-| Ethereum | 1.483,07 € · 30/12/2026 · 09:34 · Binance | Sin posición | 10/100 | Bajista · -21,16 % |
-| Solana | 56,83 € · 30/12/2026 · 09:34 · Binance | Sin posición | 20/100 | Bajista · -29,75 % |
-| S&P 500 | 753,26 € · 30/12/2026 · 09:16 · Yahoo Finance · cierre contrastado | En cartera | 20/200 | Alcista · +3,60 % |
-| MSCI World | 133,10 € · 30/12/2026 · 09:19 · Yahoo Finance · cierre contrastado | En cartera | 20/150 | Alcista · +1,09 % |
+| Bitcoin | 46.036,29 € · 30/12/2026 · 17:29 · Binance | Sin posición | 20/100 | Bajista · -28,36 % |
+| Ethereum | 1.485,97 € · 30/12/2026 · 17:29 · Binance | Sin posición | 10/100 | Bajista · -21,16 % |
+| Solana | 56,29 € · 30/12/2026 · 17:29 · Binance | Sin posición | 20/100 | Bajista · -29,75 % |
+| S&P 500 | 755,94 € · 30/12/2026 · 14:06 · Yahoo Finance | Fuera de sesión | 20/200 | Alcista · +3,60 % |
+| MSCI World | 133,38 € · 30/12/2026 · 14:06 · Yahoo Finance | Fuera de sesión | 20/150 | Alcista · +1,09 % |
 
 ## Rendimiento
 
@@ -41,10 +41,10 @@ Efectivo **298,54 €** · Invertido **710,13 €** · Máximo **1.008,67 €**
 ### Comparación desde el mismo momento
 
 - Desde 22/12/2026 · 15:56
-- Botfin · +0,95 %
-- Cesta fija · +3,52 %
-- S&P 500 · +1,92 %
-- MSCI World · +1,98 %
+- Botfin · +1,15 %
+- Cesta fija · +3,70 %
+- S&P 500 · +2,28 %
+- MSCI World · +2,20 %
 
 ## Ensayo histórico por activo
 
