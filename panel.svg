@@ -7,7 +7,7 @@
 <path d="M35 42 V32 M44 42 V23 M53 42 V27" stroke="#63EDCA" stroke-width="5" stroke-linecap="round"/>
 <text x="68" y="42" text-anchor="start" font-size="21" font-weight="700" fill="#F5F9FF">BOTFIN</text>
 <text x="170" y="41" text-anchor="start" font-size="14" font-weight="700" fill="#AEC0D4">SIMULACIÓN</text>
-<text x="786" y="41" text-anchor="end" font-size="16" font-weight="400" fill="#AEC0D4">30/12/2026 · 17:29  Madrid</text>
+<text x="786" y="41" text-anchor="end" font-size="16" font-weight="400" fill="#AEC0D4">30/12/2026 · 23:26  Madrid</text>
 <path d="M34 64 L786 64" stroke="#263C56" stroke-width="1"/>
 <text x="34" y="99" text-anchor="start" font-size="18" font-weight="400" fill="#AEC0D4">Patrimonio</text>
 <text x="34" y="147" text-anchor="start" font-size="43" font-weight="700" fill="#F5F9FF">1.010,69 €</text>
@@ -24,31 +24,31 @@
 <circle cx="628" cy="208" r="5" fill="#A89DFF"/>
 <text x="641" y="214" text-anchor="start" font-size="16" font-weight="400" fill="#AEC0D4">Cesta fija</text>
 <path d="M132 247 L778 247" stroke="#263C56" stroke-width="1"/>
-<text x="118" y="252" text-anchor="end" font-size="14" font-weight="400" fill="#AEC0D4">1.042,48 €</text>
+<text x="118" y="252" text-anchor="end" font-size="14" font-weight="400" fill="#AEC0D4">1.046,17 €</text>
 <path d="M132 301 L778 301" stroke="#263C56" stroke-width="1"/>
-<text x="118" y="306" text-anchor="end" font-size="14" font-weight="400" fill="#AEC0D4">1.017,58 €</text>
+<text x="118" y="306" text-anchor="end" font-size="14" font-weight="400" fill="#AEC0D4">1.019,16 €</text>
 <path d="M132 355 L778 355" stroke="#263C56" stroke-width="1"/>
-<text x="118" y="360" text-anchor="end" font-size="14" font-weight="400" fill="#AEC0D4">992,69 €</text>
-<circle cx="138.0" cy="302.44" r="3" fill="#A89DFF"/>
-<circle cx="217.25" cy="309.48" r="3" fill="#A89DFF"/>
-<circle cx="296.5" cy="303.13" r="3" fill="#A89DFF"/>
-<circle cx="375.75" cy="286.55" r="3" fill="#A89DFF"/>
-<circle cx="455.0" cy="289.86" r="3" fill="#A89DFF"/>
-<circle cx="534.25" cy="276.97" r="3" fill="#A89DFF"/>
-<circle cx="613.5" cy="281.45" r="3" fill="#A89DFF"/>
-<circle cx="692.75" cy="284.43" r="3" fill="#A89DFF"/>
+<text x="118" y="360" text-anchor="end" font-size="14" font-weight="400" fill="#AEC0D4">992,15 €</text>
+<circle cx="138.0" cy="305.49" r="3" fill="#A89DFF"/>
+<circle cx="217.25" cy="311.97" r="3" fill="#A89DFF"/>
+<circle cx="296.5" cy="306.12" r="3" fill="#A89DFF"/>
+<circle cx="375.75" cy="290.84" r="3" fill="#A89DFF"/>
+<circle cx="455.0" cy="293.89" r="3" fill="#A89DFF"/>
+<circle cx="534.25" cy="282.01" r="3" fill="#A89DFF"/>
+<circle cx="613.5" cy="286.14" r="3" fill="#A89DFF"/>
+<circle cx="692.75" cy="288.89" r="3" fill="#A89DFF"/>
 <circle cx="772.0" cy="260.7" r="5" fill="#A89DFF"/>
-<path d="M138.00 302.44 L217.25 309.48 L296.50 303.13 L375.75 286.55 L455.00 289.86 L534.25 276.97 L613.50 281.45 L692.75 284.43 L772.00 260.70" stroke="#A89DFF" fill="none" stroke-width="3" stroke-linejoin="round"/>
+<path d="M138.00 305.49 L217.25 311.97 L296.50 306.12 L375.75 290.84 L455.00 293.89 L534.25 282.01 L613.50 286.14 L692.75 288.89 L772.00 260.70" stroke="#A89DFF" fill="none" stroke-width="3" stroke-linejoin="round"/>
 <circle cx="138.0" cy="341.3" r="3" fill="#63EDCA"/>
-<circle cx="217.25" cy="336.02" r="3" fill="#63EDCA"/>
-<circle cx="296.5" cy="336.02" r="3" fill="#63EDCA"/>
-<circle cx="375.75" cy="336.02" r="3" fill="#63EDCA"/>
-<circle cx="455.0" cy="336.02" r="3" fill="#63EDCA"/>
-<circle cx="534.25" cy="336.02" r="3" fill="#63EDCA"/>
-<circle cx="613.5" cy="328.52" r="3" fill="#63EDCA"/>
-<circle cx="692.75" cy="324.86" r="3" fill="#63EDCA"/>
-<circle cx="772.0" cy="315.94" r="5" fill="#63EDCA"/>
-<path d="M138.00 341.30 L217.25 336.02 L296.50 336.02 L375.75 336.02 L455.00 336.02 L534.25 336.02 L613.50 328.52 L692.75 324.86 L772.00 315.94" stroke="#63EDCA" fill="none" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="217.25" cy="336.44" r="3" fill="#63EDCA"/>
+<circle cx="296.5" cy="336.44" r="3" fill="#63EDCA"/>
+<circle cx="375.75" cy="336.44" r="3" fill="#63EDCA"/>
+<circle cx="455.0" cy="336.44" r="3" fill="#63EDCA"/>
+<circle cx="534.25" cy="336.44" r="3" fill="#63EDCA"/>
+<circle cx="613.5" cy="329.52" r="3" fill="#63EDCA"/>
+<circle cx="692.75" cy="326.15" r="3" fill="#63EDCA"/>
+<circle cx="772.0" cy="317.93" r="5" fill="#63EDCA"/>
+<path d="M138.00 341.30 L217.25 336.44 L296.50 336.44 L375.75 336.44 L455.00 336.44 L534.25 336.44 L613.50 329.52 L692.75 326.15 L772.00 317.93" stroke="#63EDCA" fill="none" stroke-width="3" stroke-linejoin="round"/>
 <text x="138" y="383" text-anchor="middle" font-size="15" font-weight="400" fill="#AEC0D4">22/12</text>
 <text x="778" y="383" text-anchor="end" font-size="15" font-weight="400" fill="#AEC0D4">30/12</text>
 <text x="458" y="383" text-anchor="middle" font-size="15" font-weight="400" fill="#AEC0D4">9 días registrados</text>
