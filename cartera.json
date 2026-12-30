@@ -1,18 +1,18 @@
 {
   "efectivo": 298.53754180432196,
-  "maximo": 1006.5800735890979,
+  "maximo": 1008.6673038765191,
   "parado": false,
   "pos": {
     "S&P 500": {
       "u": 0.47318430459272104,
-      "precio": 751.32,
+      "precio": 753.26,
       "base": 350.0,
       "entrada": "2026-12-22 14:10 UTC",
       "estimada": true
     },
     "MSCI World": {
       "u": 2.6573925829803464,
-      "precio": 132.66,
+      "precio": 133.1,
       "base": 351.46245819567804,
       "entrada": "2026-12-28 11:13 UTC"
     }
@@ -43,14 +43,14 @@
     "Bitcoin": "2026-12-30",
     "Ethereum": "2026-12-30",
     "Solana": "2026-12-30",
-    "S&P 500": "2026-12-29",
-    "MSCI World": "2026-12-29"
+    "S&P 500": "2026-12-30",
+    "MSCI World": "2026-12-30"
   },
   "version": 2,
   "mercado": {
     "Bitcoin": {
-      "precio": 45259.44,
-      "hora": "2026-12-30T01:24:04.162000+00:00",
+      "precio": 45819.92,
+      "hora": "2026-12-30T08:34:55.932000+00:00",
       "fuente": "Binance",
       "abierto": true,
       "objetivo": 0,
@@ -58,8 +58,8 @@
       "distancia": -0.28363226262358854
     },
     "Ethereum": {
-      "precio": 1446.97,
-      "hora": "2026-12-30T01:24:07.349000+00:00",
+      "precio": 1483.07,
+      "hora": "2026-12-30T08:34:27.035000+00:00",
       "fuente": "Binance",
       "abierto": true,
       "objetivo": 0,
@@ -67,8 +67,8 @@
       "distancia": -0.2115800525749808
     },
     "Solana": {
-      "precio": 55.88,
-      "hora": "2026-12-30T01:24:09.677000+00:00",
+      "precio": 56.83,
+      "hora": "2026-12-30T08:34:19.777000+00:00",
       "fuente": "Binance",
       "abierto": true,
       "objetivo": 0,
@@ -76,35 +76,32 @@
       "distancia": -0.29754867715183553
     },
     "S&P 500": {
-      "precio": 751.32,
-      "hora": "2026-12-29T16:35:58+00:00",
-      "fuente": "Yahoo Finance",
-      "abierto": false,
+      "precio": 753.26,
+      "hora": "2026-12-30T08:16:48+00:00",
+      "fuente": "Yahoo Finance · cierre contrastado",
+      "abierto": true,
       "objetivo": 1,
-      "cierre": "2026-12-28",
-      "distancia": 0.03412194034203608
+      "cierre": "2026-12-29",
+      "distancia": 0.035986814424502356
     },
     "MSCI World": {
-      "precio": 132.66,
-      "hora": "2026-12-29T16:35:51+00:00",
-      "fuente": "Yahoo Finance",
-      "abierto": false,
+      "precio": 133.1,
+      "hora": "2026-12-30T08:19:46+00:00",
+      "fuente": "Yahoo Finance · cierre contrastado",
+      "abierto": true,
       "objetivo": 1,
-      "cierre": "2026-12-28",
-      "distancia": 0.008743792139595419
+      "cierre": "2026-12-29",
+      "distancia": 0.010927391238575224
     }
   },
   "caida_max": 0.000998184304592753,
-  "fallos": {
-    "MSCI World": "falta confirmar el cierre del 2026-12-29",
-    "S&P 500": "falta confirmar el cierre del 2026-12-29"
-  },
+  "fallos": {},
   "sesiones": {
     "Bitcoin": "2026-12-29",
     "Ethereum": "2026-12-29",
     "Solana": "2026-12-29",
-    "S&P 500": "2026-12-28",
-    "MSCI World": "2026-12-28"
+    "S&P 500": "2026-12-29",
+    "MSCI World": "2026-12-29"
   },
   "estudios": {
     "Bitcoin": {
@@ -132,25 +129,25 @@
       "movimientos": 2
     },
     "S&P 500": {
-      "desde": "2026-04-14",
-      "hasta": "2026-12-28",
-      "tendencia": 0.08367982602900703,
-      "mantener": 0.1810884887991615,
-      "caida": 0.0470663325859626,
-      "movimientos": 4
+      "desde": "2026-04-15",
+      "hasta": "2026-12-29",
+      "tendencia": 0.014747148073199323,
+      "mantener": 0.17596746120461337,
+      "caida": 0.10692047737213317,
+      "movimientos": 8
     },
     "MSCI World": {
-      "desde": "2026-04-14",
-      "hasta": "2026-12-28",
-      "tendencia": 0.13180042830571992,
-      "mantener": 0.15523925756699697,
+      "desde": "2026-04-15",
+      "hasta": "2026-12-29",
+      "tendencia": 0.13466577201407093,
+      "mantener": 0.15376905849246203,
       "caida": 0.07568999724937941,
       "movimientos": 2
     }
   },
   "inicio_dia": 1006.5800735890979,
   "fecha": "2026-12-30",
-  "actualizado": "2026-12-30T01:24:29+00:00",
+  "actualizado": "2026-12-30T08:35:01+00:00",
   "comparacion": {
     "fecha": "2026-12-22T14:56:48+00:00",
     "valor": 999.1910894172445,
