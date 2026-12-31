@@ -1,12 +1,17 @@
 # Botfin · Cartera virtual
 
-**Activo** · 30/12/2026 · 23:26 (Madrid) · EUR
+**Datos parciales** · 31/12/2026 · 04:01 (Madrid) · EUR
 
 ![Evolución y distribución de la cartera](panel.svg)
 
-**1.010,69 €** · Hoy +4,11 € (+0,41 %) · Desde el inicio +1,07 %
+**1.010,69 €** · Hoy +0,00 € (+0,00 %) · Desde el inicio +1,07 %
 
 Efectivo **298,54 €** · Invertido **712,16 €** · Máximo **1.010,69 €**
+
+> ⚠️ Valoración parcial con el último precio válido. No se simulan operaciones en los activos afectados.
+
+- ERROR · MSCI World · falta confirmar el cierre del 2026-12-30
+- ERROR · S&P 500 · falta confirmar el cierre del 2026-12-30
 
 ## Distribución
 
@@ -22,11 +27,11 @@ Efectivo **298,54 €** · Invertido **712,16 €** · Máximo **1.010,69 €**
 
 | Activo | Precio y hora de Madrid | Estado | Medias | Tendencia |
 |:--|:--|:--|--:|:--|
-| Bitcoin | 46.835,76 € · 30/12/2026 · 23:26 · Binance | Sin posición | 20/100 | Bajista · -28,36 % |
-| Ethereum | 1.495,84 € · 30/12/2026 · 23:26 · Binance | Sin posición | 10/100 | Bajista · -21,16 % |
-| Solana | 56,59 € · 30/12/2026 · 23:25 · Binance | Sin posición | 20/100 | Bajista · -29,75 % |
-| S&P 500 | 755,94 € · 30/12/2026 · 14:06 · Yahoo Finance | Fuera de sesión | 20/200 | Alcista · +3,60 % |
-| MSCI World | 133,38 € · 30/12/2026 · 14:06 · Yahoo Finance | Fuera de sesión | 20/150 | Alcista · +1,09 % |
+| Bitcoin | 47.980,83 € · 31/12/2026 · 04:01 · Binance | Sin posición | 20/100 | Bajista · -27,74 % |
+| Ethereum | 1.552,56 € · 31/12/2026 · 04:01 · Binance | Sin posición | 10/100 | Bajista · -20,42 % |
+| Solana | 57,86 € · 31/12/2026 · 04:01 · Binance | Sin posición | 20/100 | Bajista · -29,13 % |
+| S&P 500 | 755,94 € · 30/12/2026 · 14:06 · Yahoo Finance | Sin datos válidos | 20/200 | Sin señal válida |
+| MSCI World | 133,38 € · 30/12/2026 · 14:06 · Yahoo Finance | Sin datos válidos | 20/150 | Sin señal válida |
 
 ## Rendimiento
 
@@ -42,7 +47,7 @@ Efectivo **298,54 €** · Invertido **712,16 €** · Máximo **1.010,69 €**
 
 - Desde 22/12/2026 · 15:56
 - Botfin · +1,15 %
-- Cesta fija · +4,02 %
+- Cesta fija · +4,93 %
 - S&P 500 · +2,28 %
 - MSCI World · +2,20 %
 
@@ -52,9 +57,9 @@ Efectivo **298,54 €** · Invertido **712,16 €** · Máximo **1.010,69 €**
 
 | Activo | Periodo | Medias | Mantener | Mayor caída de medias | Movimientos |
 |:--|:--|--:|--:|--:|--:|
-| Bitcoin | 02/07/26 – 29/12/26 | -1,10 % | -16,29 % | 14,15 % | 2 |
-| Ethereum | 02/07/26 – 29/12/26 | +16,53 % | -3,04 % | 21,69 % | 2 |
-| Solana | 02/07/26 – 29/12/26 | -6,20 % | -21,16 % | 31,10 % | 2 |
+| Bitcoin | 03/07/26 – 30/12/26 | -1,10 % | -14,05 % | 14,15 % | 2 |
+| Ethereum | 03/07/26 – 30/12/26 | +16,53 % | -2,31 % | 21,69 % | 2 |
+| Solana | 03/07/26 – 30/12/26 | -6,20 % | -21,12 % | 31,10 % | 2 |
 | S&P 500 | 15/04/26 – 29/12/26 | +1,47 % | +17,60 % | 10,69 % | 8 |
 | MSCI World | 15/04/26 – 29/12/26 | +13,47 % | +15,38 % | 7,57 % | 2 |
 

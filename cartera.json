@@ -40,40 +40,40 @@
     ]
   },
   "dia": {
-    "Bitcoin": "2026-12-30",
-    "Ethereum": "2026-12-30",
-    "Solana": "2026-12-30",
+    "Bitcoin": "2026-12-31",
+    "Ethereum": "2026-12-31",
+    "Solana": "2026-12-31",
     "S&P 500": "2026-12-30",
     "MSCI World": "2026-12-30"
   },
   "version": 2,
   "mercado": {
     "Bitcoin": {
-      "precio": 46835.76,
-      "hora": "2026-12-30T22:26:01.056000+00:00",
+      "precio": 47980.83,
+      "hora": "2026-12-31T03:01:42.569000+00:00",
       "fuente": "Binance",
       "abierto": true,
       "objetivo": 0,
-      "cierre": "2026-12-29",
-      "distancia": -0.28363226262358854
+      "cierre": "2026-12-30",
+      "distancia": -0.2773712101067518
     },
     "Ethereum": {
-      "precio": 1495.84,
-      "hora": "2026-12-30T22:26:00.522000+00:00",
+      "precio": 1552.56,
+      "hora": "2026-12-31T03:01:42.568000+00:00",
       "fuente": "Binance",
       "abierto": true,
       "objetivo": 0,
-      "cierre": "2026-12-29",
-      "distancia": -0.2115800525749808
+      "cierre": "2026-12-30",
+      "distancia": -0.20421544176892403
     },
     "Solana": {
-      "precio": 56.59,
-      "hora": "2026-12-30T22:25:48.922000+00:00",
+      "precio": 57.86,
+      "hora": "2026-12-31T03:01:28.535000+00:00",
       "fuente": "Binance",
       "abierto": true,
       "objetivo": 0,
-      "cierre": "2026-12-29",
-      "distancia": -0.29754867715183553
+      "cierre": "2026-12-30",
+      "distancia": -0.2912996794373035
     },
     "S&P 500": {
       "precio": 755.94,
@@ -95,36 +95,39 @@
     }
   },
   "caida_max": 0.000998184304592753,
-  "fallos": {},
+  "fallos": {
+    "MSCI World": "falta confirmar el cierre del 2026-12-30",
+    "S&P 500": "falta confirmar el cierre del 2026-12-30"
+  },
   "sesiones": {
-    "Bitcoin": "2026-12-29",
-    "Ethereum": "2026-12-29",
-    "Solana": "2026-12-29",
+    "Bitcoin": "2026-12-30",
+    "Ethereum": "2026-12-30",
+    "Solana": "2026-12-30",
     "S&P 500": "2026-12-29",
     "MSCI World": "2026-12-29"
   },
   "estudios": {
     "Bitcoin": {
-      "desde": "2026-07-02",
-      "hasta": "2026-12-29",
+      "desde": "2026-07-03",
+      "hasta": "2026-12-30",
       "tendencia": -0.01103374852568162,
-      "mantener": -0.1628672432258168,
+      "mantener": -0.1405174268034145,
       "caida": 0.14146682753690654,
       "movimientos": 2
     },
     "Ethereum": {
-      "desde": "2026-07-02",
-      "hasta": "2026-12-29",
+      "desde": "2026-07-03",
+      "hasta": "2026-12-30",
       "tendencia": 0.16533980687828254,
-      "mantener": -0.03044924916792735,
+      "mantener": -0.023061996057418765,
       "caida": 0.21690225096971183,
       "movimientos": 2
     },
     "Solana": {
-      "desde": "2026-07-02",
-      "hasta": "2026-12-29",
+      "desde": "2026-07-03",
+      "hasta": "2026-12-30",
       "tendencia": -0.06200760048586573,
-      "mantener": -0.2116365036483422,
+      "mantener": -0.21123765852556964,
       "caida": 0.31101281932617564,
       "movimientos": 2
     },
@@ -145,9 +148,9 @@
       "movimientos": 2
     }
   },
-  "inicio_dia": 1006.5800735890979,
-  "fecha": "2026-12-30",
-  "actualizado": "2026-12-30T22:26:01+00:00",
+  "inicio_dia": 1010.692794698977,
+  "fecha": "2026-12-31",
+  "actualizado": "2026-12-31T03:01:42+00:00",
   "comparacion": {
     "fecha": "2026-12-22T14:56:48+00:00",
     "valor": 999.1910894172445,
