@@ -1,30 +1,30 @@
 # Botfin · Cartera virtual
 
-**Activo** · 02/01/2027 · 09:35 (Madrid) · EUR
+**Activo** · 02/01/2027 · 16:49 (Madrid) · EUR
 
 ![Evolución y distribución de la cartera](panel.svg)
 
-**1.008,77 €** · Hoy -1,93 € (-0,19 %) · Desde el inicio +0,88 %
+**1.005,96 €** · Hoy -4,73 € (-0,47 %) · Desde el inicio +0,60 %
 
-Efectivo **197,47 €** · Invertido **811,30 €** · Máximo **1.010,69 €**
+Efectivo **197,47 €** · Invertido **808,49 €** · Máximo **1.010,69 €**
 
 ## Distribución
 
 | Activo | Valor | Peso | Desde la entrada |
 |:--|--:|--:|--:|
 | Bitcoin | 0,00 € | 0,00 % | — |
-| Ethereum | 99,14 € | 9,83 % | -1,93 € |
+| Ethereum | 96,34 € | 9,58 % | -4,73 € |
 | Solana | 0,00 € | 0,00 % | — |
-| S&P 500 | 357,70 € | 35,46 % | +7,70 € aprox. |
-| MSCI World | 354,46 € | 35,14 % | +2,99 € |
+| S&P 500 | 357,70 € | 35,56 % | +7,70 € aprox. |
+| MSCI World | 354,46 € | 35,24 % | +2,99 € |
 
 ## Cotizaciones
 
 | Activo | Precio y hora de Madrid | Estado | Medias | Tendencia |
 |:--|:--|:--|--:|:--|
-| Bitcoin | 44.472,04 € · 02/01/2027 · 09:35 · Binance | Sin posición | 20/100 | Bajista · -26,71 % |
-| Ethereum | 1.443,89 € · 02/01/2027 · 09:35 · Binance | En cartera | 10/50 | Alcista · +0,53 % |
-| Solana | 54,45 € · 02/01/2027 · 09:35 · Binance | Sin posición | 20/100 | Bajista · -27,86 % |
+| Bitcoin | 44.091,88 € · 02/01/2027 · 16:49 · Binance | Sin posición | 20/100 | Bajista · -26,71 % |
+| Ethereum | 1.403,04 € · 02/01/2027 · 16:49 · Binance | En cartera | 10/50 | Alcista · +0,53 % |
+| Solana | 53,71 € · 02/01/2027 · 16:49 · Binance | Sin posición | 20/100 | Bajista · -27,86 % |
 | S&P 500 | 755,94 € · 30/12/2026 · 14:06 · Yahoo Finance | Fuera de sesión | 20/200 | Alcista · +3,76 % |
 | MSCI World | 133,38 € · 30/12/2026 · 14:06 · Yahoo Finance | Fuera de sesión | 20/150 | Alcista · +1,28 % |
 
@@ -35,14 +35,14 @@ Efectivo **197,47 €** · Invertido **811,30 €** · Máximo **1.010,69 €**
 - Aciertos · sin ventas con resultado
 - Resultado realizado registrado · +0,00 €
 - Costes registrados en v2 · 0,68 €
-- Caída actual · 0,19 %
-- Mayor caída observada en v2 · 0,19 %
+- Caída actual · 0,47 %
+- Mayor caída observada en v2 · 0,47 %
 
 ### Comparación desde el mismo momento
 
 - Desde 22/12/2026 · 15:56
-- Botfin · +0,96 %
-- Cesta fija · +2,68 %
+- Botfin · +0,68 %
+- Cesta fija · +2,16 %
 - S&P 500 · +2,28 %
 - MSCI World · +2,20 %
 
